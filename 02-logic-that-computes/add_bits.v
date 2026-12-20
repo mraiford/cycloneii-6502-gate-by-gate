@@ -8,9 +8,18 @@ module top (
     wire sum;
     wire carry;
 
+`ifdef ALTERA
+    // Cyclone II board: a button is low while it is pressed.
+    wire pressed1 = ~btn1;
+    wire pressed2 = ~btn2;
+`else
+    wire pressed1 = btn1;
+    wire pressed2 = btn2;
+`endif
+
     half_adder adder (
-        .a     (btn1),
-        .b     (btn2),
+        .a     (pressed1),
+        .b     (pressed2),
         .sum   (sum),
         .carry (carry)
     );

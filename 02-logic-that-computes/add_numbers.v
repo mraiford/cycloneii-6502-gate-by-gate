@@ -15,8 +15,14 @@ module top (
     wire [7:0] sum;
 
     // A button that is not pressed puts zero on its side of the adder.
+`ifdef ALTERA
+    // Cyclone II board: a button is low while it is pressed.
+    assign a = btn1 ? 0 : FIRST;
+    assign b = btn2 ? 0 : SECOND;
+`else
     assign a = btn1 ? FIRST  : 0;
     assign b = btn2 ? SECOND : 0;
+`endif
 
     adder8 adder (
         .a         (a),
