@@ -1,3 +1,51 @@
+# On a Cyclone II
+
+This is an adaptation of the 6502, Gate by Gate published [here|https://github.com/yvesrob/6502-gate-by-gate] published by Yves Robert.
+In this adaptation, I'll be working through the chapters to use the Quartus II tools available for the Altera Cyclone family of FPGAs. 
+
+## Challenges:
+
+The Cyclone II has a different toolset than the tools used in the original project, which poses its own challenge, but there are other challenges, too:
+
+- The Dev board is limited in the LEDs available and only has one switch, so a breadboard with LEDs and switches is necessary. 
+- Extra hardware will be needed for the HDMI connector. I found a breakout board for the HDMI connection that will allow me to connect my dev board to a monitor. 
+- Memory is very limited on the Cyclone II included with the dev board, so some adaptations will need to be made. When it comes time to start working on BASIC, it's possible that extermal ROM might be necessary, in addition to RAM. 
+- Fewer logic cells (4K total)
+
+## Keeping Track, Chapter by Chapter
+
+This is a list of chapters, each will be checked off as projects in that chapter are converted to be used with Quartus II
+|Symbol|Meaning|
+|:---:|:---|
+|🔲 | Nothing has been done with this chapter.  |
+|*️⃣ | This chapter has been updated with an AI agent, but has not been reviewed|
+|✅| This chapter is completed, and has been manually reviewed.|
+
+✅ 01-box-of-gates  
+*️⃣ 02-logic-that-computes  
+*️⃣ 03-logic-that-remembers  
+*️⃣ 04-how-a-screen-is-drawn  
+*️⃣ 05-driving-an-hdmi-screen  
+*️⃣ 06-320-by-200  
+*️⃣ 07-what-a-processor-really-does  
+*️⃣ 08-memory-the-bus-and-the-first-fetch  
+*️⃣ 09-the-alu  
+*️⃣ 10-first-instructions  
+*️⃣ 11-addressing-modes  
+*️⃣ 12-arithmetic-compares-and-decimal-mode  
+*️⃣ 13-branches-and-loops  
+*️⃣ 14-the-stack-and-subroutines  
+*️⃣ 15-reset-and-interrupts  
+*️⃣ 16-is-it-really-a-6502  
+🔲 17-the-processor-draws  
+🔲 18-letters-made-of-pixels  
+🔲 19-talking-to-your-computer  
+🔲 20-our-own-monitor  
+🔲 21-a-real-usb-keyboard  
+🔲 22-from-key-codes-to-characters  
+🔲 23-running-the-basic-bill-gates-wrote  
+
+
 # Our Own 6502, Gate by Gate
 
 This is the code of Gate by Gate, a video series and a book in which we write a 6502 computer from scratch, in Verilog, for one small FPGA board: the Sipeed Tang Nano 20K.

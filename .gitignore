@@ -1,3 +1,8 @@
 .DS_Store
 build/
 __pycache__/
+db/
+incremental_db/
+*.qws
+transcript
+vsim.wlf

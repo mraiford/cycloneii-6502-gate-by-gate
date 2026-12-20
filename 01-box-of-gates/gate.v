@@ -6,5 +6,11 @@ module top (
 );
     // On this board an LED lights up when its pin is LOW,
     // so we invert the result of the gate before sending it out.
+`ifdef ALTERA
+    // Cyclone II board: the buttons are low when pressed. This is due to the cyclone ii only 
+    //having an internal pull-up resistor.
+    assign led = ~(~btn1 & ~btn2);
+`else
     assign led = ~(btn1 & btn2);
+`endif
 endmodule

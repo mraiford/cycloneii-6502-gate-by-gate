@@ -7,12 +7,22 @@ module top (
     // Six gates, all looking at the same two buttons, all the time.
     wire [5:0] gate;
 
-    assign gate[0] =   btn1 & btn2;     // AND
-    assign gate[1] =   btn1 | btn2;     // OR
-    assign gate[2] =   btn1 ^ btn2;     // XOR
-    assign gate[3] = ~(btn1 & btn2);    // NAND
-    assign gate[4] = ~(btn1 | btn2);    // NOR
-    assign gate[5] = ~(btn1 ^ btn2);    // XNOR
+`ifdef ALTERA
+    // Cyclone II board: the buttons are low when pressed.
+    // Due to the internal pull-up resistor, the buttons are low when pressed.
+    wire a = ~btn1;
+    wire b = ~btn2;
+`else
+    wire a = btn1;
+    wire b = btn2;
+`endif
+
+    assign gate[0] =   a & b;     // AND
+    assign gate[1] =   a | b;     // OR
+    assign gate[2] =   a ^ b;     // XOR
+    assign gate[3] = ~(a & b);    // NAND
+    assign gate[4] = ~(a | b);    // NOR
+    assign gate[5] = ~(a ^ b);    // XNOR
 
     // On this board an LED lights up when its pin is LOW,
     // so we invert all six before sending them out.
