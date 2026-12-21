@@ -1,5 +1,6 @@
 // Chapter 3, on the board: a counter runs on the six LEDs, four steps a second.
 // Hold button S1 to send it back to zero. Hold button S2 to make it wait.
+`include "../clock.vh"
 module top (
     input  wire       clk,      // the board's 27 MHz clock
     input  wire       btn1,
@@ -9,17 +10,26 @@ module top (
     wire       step;
     wire [5:0] count;
 
-    // A quarter of a second is 27,000,000 / 4 ticks of the clock.
-    timer #(.PERIOD(27_000_000 / 4)) step_timer (
+    // A quarter of a second is CLOCK_HZ / 4 ticks of the clock.
+    timer #(.PERIOD(`CLOCK_HZ / 4)) step_timer (
         .clk   (clk),
         .pulse (step)
     );
 
     // The counter moves when the timer says so, unless S2 is held down.
+`ifdef ALTERA
+    // Cyclone II board: a button is low while it is pressed.
+    wire reset_btn = ~btn1;
+    wire hold_btn  = ~btn2;
+`else
+    wire reset_btn = btn1;
+    wire hold_btn  = btn2;
+`endif
+
     counter step_counter (
         .clk    (clk),
-        .reset  (btn1),
-        .enable (step & ~btn2),
+        .reset  (reset_btn),
+        .enable (step & ~hold_btn),
         .count  (count)
     );
 

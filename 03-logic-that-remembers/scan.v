@@ -1,5 +1,6 @@
 // Chapter 3, on the board: one light runs back and forth along the six LEDs,
 // ten steps a second.
+`include "../clock.vh"
 module top (
     input  wire       clk,      // the board's 27 MHz clock
     output wire [5:0] led
@@ -7,8 +8,8 @@ module top (
     wire       step;
     wire [5:0] light;
 
-    // A tenth of a second is 27,000,000 / 10 ticks of the clock.
-    timer #(.PERIOD(27_000_000 / 10)) step_timer (
+    // A tenth of a second is CLOCK_HZ / 10 ticks of the clock.
+    timer #(.PERIOD(`CLOCK_HZ / 10)) step_timer (
         .clk   (clk),
         .pulse (step)
     );
