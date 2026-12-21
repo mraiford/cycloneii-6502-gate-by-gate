@@ -5,8 +5,61 @@ module serializer (
     input  wire       fast_clk,     // five ticks for each code
     input  wire       reset,        // 1: wait
     input  wire [9:0] code,
-    output wire       serial        // the ten bits, one after the other
+    output wire       serial,       // the ten bits, one after the other
+    output wire       serial_n      // the opposite of serial (only the Cyclone II fills it in)
 );
+`ifdef ALTERA
+    // Cyclone II: no ten-bit serializer, so we build one. The pixel clock is 25 MHz
+    // and the fast clock 125 MHz: five fast ticks for each code. Each tick sends
+    // two bits, one on the rising edge and one on the falling edge, using the
+    // DDR output cell next to the pin (altddio_out).
+    //
+    // On the pixel clock: keep the code, and flip a marker once per pixel.
+    reg [9:0] held   = 0;
+    reg       marker = 0;
+    always @(posedge pixel_clk) begin
+        held   <= code;
+        marker <= ~marker;
+    end
+
+    // On the fast clock: when the marker has just changed, a new code is there,
+    // so take it. Otherwise move on by two bits.
+    reg       marker_seen = 0;
+    reg [9:0] shift       = 0;
+    always @(posedge fast_clk) begin
+        marker_seen <= marker;
+        if (reset)
+            shift <= 0;
+        else if (marker != marker_seen)
+            shift <= held;
+        else
+            shift <= {2'b00, shift[9:2]};
+    end
+
+    altddio_out #(
+        .intended_device_family ("Cyclone II"),
+        .width                 (1),
+        .lpm_type              ("altddio_out")
+    ) out (
+        .outclock (fast_clk),
+        .datain_h (shift[0]),       // first bit, on the rising edge
+        .datain_l (shift[1]),       // second bit, on the falling edge
+        .dataout  (serial)
+    );
+
+    altddio_out #(
+        .intended_device_family ("Cyclone II"),
+        .width                 (1),
+        .invert_output         ("ON"),
+        .lpm_type              ("altddio_out")
+    ) out_n (
+        .outclock (fast_clk),
+        .datain_h (shift[0]),
+        .datain_l (shift[1]),
+        .dataout  (serial_n)
+    );
+`else
+    assign serial_n = ~serial;
     // OSER10 is a part of the chip, like the PLL: a ten-bit serializer that
     // sits right next to a pin. It sends one bit on each edge of the fast
     // clock, the rising one and the falling one: ten bits in five ticks.
@@ -26,4 +79,5 @@ module serializer (
         .D9    (code[9]),
         .Q     (serial)
     );
+`endif
 endmodule

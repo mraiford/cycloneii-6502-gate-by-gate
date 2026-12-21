@@ -36,6 +36,7 @@ make clean
 | `led` (on the board) | 3 | `quartus/pins/led-onboard.tcl` |
 | HDMI pairs | **placeholders** | `quartus/pins/hdmi.tcl` |
 | VGA: `vga_r/g/b[1:0]`, `vga_hs`, `vga_vs` | 125, 126, 135, 136, 129, 132, 133, 134 | `quartus/pins/vga.tcl` |
+| VGA 9-bit option: `vga_r/g/b[2]` | 139, 137, 141 | `quartus/pins/vga9.tcl` |
 
 Every pin a circuit does not use is an input, tri-stated: the HDMI pins and the VGA pins never fight each other.
 
@@ -50,7 +51,7 @@ Edit the pin files to change a pin: the Makefiles list which ones each circuit u
 
 ## VGA instead of HDMI
 
-In chapters 5 and 6, `make screen_vga` builds the same picture for a VGA monitor through a resistor DAC (2 bits per color, 64 colors). The resistors and the palettes are explained in [05-driving-an-hdmi-screen/VGA-DAC.md](05-driving-an-hdmi-screen/VGA-DAC.md).
+In chapters 5 and 6, `make screen_vga` builds the same picture for a VGA monitor through a resistor DAC (2 bits per color, 64 colors); `make screen_vga9` uses 3 bits per color (512 colors) and three more pins. The resistors and the palettes are explained in [05-driving-an-hdmi-screen/VGA-DAC.md](05-driving-an-hdmi-screen/VGA-DAC.md).
 
 ## Simulation
 

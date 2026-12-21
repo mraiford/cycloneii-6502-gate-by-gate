@@ -158,7 +158,11 @@ module screen_tb;
     integer errors      = 0;
 
     // The monitor looks half-way between two ticks, when the codes are steady.
+    // Nothing has been put in before the first look, so there is nothing to check yet.
+    reg first_look = 1;
+
     always @(negedge clk) begin
+        if (!first_look) begin
         // The blue pair tells us whether this is a pixel or a pause.
         look_for_control(blue_code);
         if (is_control) begin
@@ -204,6 +208,9 @@ module screen_tb;
             errors = errors + 1;
             if (errors <= 10) $display("wrong: found visible = %b, the raster had sent %b", found_visible, visible_before);
         end
+
+        end
+        first_look = 0;
 
         // Remember what the circuit puts in now: its codes come out at the next tick.
         visible_before = visible;
