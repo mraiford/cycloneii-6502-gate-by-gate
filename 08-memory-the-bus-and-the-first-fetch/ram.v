@@ -10,12 +10,20 @@ module ram (
 );
     // No file fills this memory. In the simulator a cell that nobody has
     // written is unknown: it reads as x. In the chip it starts at zero.
+`ifdef ALTERA
+    // The Cyclone II has 119,808 bits of memory in all: this RAM keeps 4,096 bytes
+    // ($0000-$0FFF), and the same bytes appear again every 4,096 addresses.
+    reg [7:0] cells [0:4095];
+    wire [11:0] slot = address[11:0];
+`else
     reg [7:0] cells [0:32767];
+    wire [14:0] slot = address;
+`endif
 
     always @(posedge clk) begin
         if (write) begin
-            cells[address] <= data_in;
+            cells[slot] <= data_in;
         end
-        data_out <= cells[address];
+        data_out <= cells[slot];
     end
 endmodule

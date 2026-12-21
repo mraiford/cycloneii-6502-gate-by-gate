@@ -19,7 +19,7 @@ program: rom.hex
 # The assembler turns the text of the program into an object file, and writes
 # a listing: the text again, with its addresses and its bytes.
 $(BUILD)/%.o: %.s
-	mkdir -p $(BUILD)
+	$(MKDIR)
 	ca65 -l $(BUILD)/$*.lst -o $@ $<
 
 # The linker puts the program at its place in the memory described by
@@ -29,10 +29,10 @@ $(BUILD)/%.bin: $(BUILD)/%.o memory.cfg
 
 # Verilog reads its memories from text files: one byte on each line.
 rom.hex: $(BUILD)/count.bin
-	python3 tools/hex.py $< $@
+	$(PYTHON) tools/hex.py $< $@
 
 check: $(BUILD)/count.bin
-	python3 tools/compare.py count-by-hand.hex $<
+	$(PYTHON) tools/compare.py count-by-hand.hex $<
 
 listing: $(BUILD)/count.o
 	cat $(BUILD)/count.lst
@@ -44,25 +44,16 @@ disassembly: $(BUILD)/count.bin
 	da65 --comments 3 --start-addr 0xC000 -o $(BUILD)/count.dis $<
 	head -n 20 $(BUILD)/count.dis
 
-# Simulation: iverilog compiles a test bench, vvp runs it.
-# The waveform (.vcd) lands in $(BUILD), next to the compiled test bench.
-$(BUILD)/%_tb.vvp: %_tb.v $(BLOCKS)
-	mkdir -p $(BUILD)
-	iverilog -s $*_tb -o $@ $^
+# Simulation: the test benches run in ModelSim-Altera, see ../quartus.mk.
 
-test-%: $(BUILD)/%_tb.vvp
-	cd $(BUILD) && vvp $*_tb.vvp
+# The test benches that read the file that fills the ROM run in $(BUILD),
+# so ModelSim gets a copy of it there, made again when the program changes.
+SIMDATA = rom.hex
 
-# Two of the test benches read the file that fills the ROM. They run in
-# $(BUILD), so they need a copy of it there, made again when the program changes.
-test-rom test-computer: $(BUILD)/rom.hex
+.PHONY: test-hw test program check listing disassembly
+.PRECIOUS: $(BUILD)/%.o $(BUILD)/%.bin
 
-$(BUILD)/rom.hex: rom.hex
-	mkdir -p $(BUILD)
-	cp rom.hex $(BUILD)
+# The same tests with the memory of the chip.
+test-hw: test-hw-rom test-hw-ram test-hw-computer
 
-clean:
-	rm -rf $(BUILD)
-
-.PHONY: test program check listing disassembly clean
-.PRECIOUS: $(BUILD)/%_tb.vvp $(BUILD)/%.o $(BUILD)/%.bin
+include ../quartus.mk
