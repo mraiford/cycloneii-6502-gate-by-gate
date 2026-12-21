@@ -5,6 +5,30 @@ module pll (
     input  wire clk,            // the board's 27 MHz clock
     output wire pixel_clk       // 25.2 MHz: one tick, one pixel
 );
+`ifdef ALTERA
+    // Cyclone II: the crystal gives 50 MHz and the screen wants about 25.2 MHz.
+    // 50 divided by 2 gives 25 MHz, close enough: the screen refreshes at 59.5 Hz.
+    // altpll is the PLL of the Cyclone II chip, a part like the flip-flop.
+    wire [4:0] pll_clocks;
+    wire       locked;
+    assign pixel_clk = pll_clocks[0];
+
+    altpll #(
+        .intended_device_family     ("Cyclone II"),
+        .operation_mode             ("NORMAL"),
+        .compensate_clock           ("CLK0"),
+        .inclk0_input_frequency     (20000),    // the period of 50 MHz, in ps
+        .clk0_multiply_by           (1),
+        .clk0_divide_by             (2),        // 50 MHz / 2 = 25 MHz
+        .pll_type                   ("AUTO"),
+        .lpm_type                   ("altpll")
+    ) pixel_pll (
+        .inclk  ({1'b0, clk}),
+        .clk    (pll_clocks),
+        .locked (locked),
+        .areset (1'b0)
+    );
+`else
     wire fast_clk;              // 126 MHz: five ticks for each pixel
     wire locked;                // 1 once the PLL has settled on its frequency
 
@@ -47,4 +71,5 @@ module pll (
         .CALIB  (1'b0),
         .CLKOUT (pixel_clk)
     );
+`endif
 endmodule
