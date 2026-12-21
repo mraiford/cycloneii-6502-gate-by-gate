@@ -1,5 +1,6 @@
 // Chapter 6: a palette. The sixteen colors of the Commodore 64, in the values known as "Pepto".
 // One color on each line: two hexadecimal digits for red, two for green, two for blue.
+// HDMI shows all 8 bits of each color. On VGA, screen_vga rounds each color to 2 bits (4 levels, 64 colors); screen_vga9 keeps its top 3 bits (8 levels, 512 colors), so it is closer to these values.
 000000    //  0: black
 FFFFFF    //  1: white
 68372B    //  2: red

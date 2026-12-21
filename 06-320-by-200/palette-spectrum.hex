@@ -1,5 +1,6 @@
 // Chapter 6: a palette. The colors of the ZX Spectrum: eight colors, then the same eight, brighter.
 // One color on each line: two hexadecimal digits for red, two for green, two for blue.
+// HDMI shows all 8 bits of each color. On VGA, screen_vga rounds each color to 2 bits (4 levels, 64 colors); screen_vga9 keeps its top 3 bits (8 levels, 512 colors), so it is closer to these values.
 000000    //  0: black
 0000D7    //  1: blue
 D70000    //  2: red

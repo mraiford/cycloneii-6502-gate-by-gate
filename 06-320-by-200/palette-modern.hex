@@ -1,5 +1,6 @@
 // Chapter 6: a palette. A palette of our own, drawn for this book. Same numbers and same names as the Commodore 64 one.
 // One color on each line: two hexadecimal digits for red, two for green, two for blue.
+// HDMI shows all 8 bits of each color. On VGA, screen_vga rounds each color to 2 bits (4 levels, 64 colors); screen_vga9 keeps its top 3 bits (8 levels, 512 colors), so it is closer to these values.
 16202A    //  0: black
 F4F1E8    //  1: white
 D9483B    //  2: red

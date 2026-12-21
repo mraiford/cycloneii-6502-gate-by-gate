@@ -1,0 +1,20 @@
+// Chapter 6: a palette for the VGA resistor DAC (2 bits per color, see 05-driving-an-hdmi-screen/VGA-DAC.md).
+// With screen_vga9 (3 bits per color, 8 levels) the top 3 bits are kept: 55 becomes level 2 of 7 and AA level 5 of 7, so these colors are only close, not exact. For 9 bits, a full palette (c64, modern) is the better choice.
+// The sixteen colors of the Commodore 64, each moved to the nearest of the 64 colors of the DAC.
+// Gray and dark gray end up the same: the DAC has only 4 levels.
+000000    //  0: black
+FFFFFF    //  1: white
+AA0000    //  2: red
+55AAAA    //  3: cyan
+AA55AA    //  4: purple
+55AA55    //  5: green
+0000AA    //  6: blue
+FFFF55    //  7: yellow
+AA5500    //  8: orange
+550000    //  9: brown
+FF5555    // 10: light red
+555555    // 11: dark gray
+555555    // 12: gray
+AAFFAA    // 13: light green
+5555FF    // 14: light blue
+AAAAAA    // 15: light gray
