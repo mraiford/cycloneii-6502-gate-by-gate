@@ -11,7 +11,7 @@ program: rom.hex
 # The assembler turns the text of the program into an object file, and writes
 # a listing: the text again, with its addresses and its bytes.
 $(BUILD)/%.o: %.s
-	mkdir -p $(BUILD)
+	$(MKDIR)
 	ca65 -l $(BUILD)/$*.lst -o $@ $<
 
 # The linker puts the program at its place in the memory described by
@@ -21,10 +21,10 @@ $(BUILD)/%.bin: $(BUILD)/%.o memory.cfg
 
 # Verilog reads its memories from text files: one byte on each line.
 rom.hex: $(BUILD)/count.bin
-	python3 tools/hex.py $< $@
+	$(PYTHON) tools/hex.py $< $@
 
 check: $(BUILD)/count.bin
-	python3 tools/compare.py count-by-hand.hex $<
+	$(PYTHON) tools/compare.py count-by-hand.hex $<
 
 listing: $(BUILD)/count.o
 	cat $(BUILD)/count.lst
@@ -36,8 +36,7 @@ disassembly: $(BUILD)/count.bin
 	da65 --comments 3 --start-addr 0xC000 -o $(BUILD)/count.dis $<
 	head -n 20 $(BUILD)/count.dis
 
-clean:
-	rm -rf $(BUILD)
-
-.PHONY: program check listing disassembly clean
+.PHONY: program check listing disassembly
 .PRECIOUS: $(BUILD)/%.o $(BUILD)/%.bin
+
+include ../quartus.mk
