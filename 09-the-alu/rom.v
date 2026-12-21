@@ -10,7 +10,16 @@ module rom (
     // The file that fills the ROM: one byte on each line, two hexadecimal digits.
     parameter FILE = "rom.hex";
 
+`ifdef ALTERA
+    // 4,096 bytes only, to fit the chip: the first 2,048 bytes of the ROM, where the
+    // program is, and the last 2,048, where the vectors are. The build writes rom.hex
+    // in this folded form (quartus/build.tcl). The rest of the addresses repeat them.
+    reg [7:0] cells [0:4095];
+    wire [11:0] slot = {address[13], address[10:0]};
+`else
     reg [7:0] cells [0:16383];
+    wire [13:0] slot = address;
+`endif
 
     initial begin
         $readmemh(FILE, cells);
@@ -18,6 +27,6 @@ module rom (
 
     // We give an address at one tick, and the byte comes out at the next.
     always @(posedge clk) begin
-        data <= cells[address];
+        data <= cells[slot];
     end
 endmodule

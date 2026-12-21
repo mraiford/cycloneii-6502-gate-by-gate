@@ -3,6 +3,7 @@
 // read it, one tick after its address; a cell we did not write must not
 // change; and nothing must be written while write is 0.
 `timescale 1ns/1ns
+`include "../memory.vh"
 module ram_tb;
     reg         clk     = 0;
     reg  [14:0] address = 0;
@@ -22,6 +23,7 @@ module ram_tb;
     always #5 clk = ~clk;
 
     integer n;
+    integer m;
     integer checked = 0;
     integer errors  = 0;
     reg [7:0] neighbor;     // what cell 101 gave, kept to be printed
@@ -94,11 +96,13 @@ module ram_tb;
         // XOR the high byte: two cells whose addresses differ by one bit
         // never hold the same byte. Then all of them are read back, from the
         // last to the first.
-        for (n = 0; n < 32768; n = n + 1) begin
+        for (n = 0; n < `RAM_BYTES; n = n + 1) begin
             store(n, n ^ (n >> 8));     // only the eight low bits are kept
         end
+        // In the chip, the RAM repeats every 4,096 addresses: all 32,768 are read.
         for (n = 32767; n >= 0; n = n - 1) begin
-            read_and_check(n, n ^ (n >> 8));
+            m = n & (`RAM_BYTES - 1);
+            read_and_check(n, m ^ (m >> 8));
         end
 
         if (errors == 0) begin

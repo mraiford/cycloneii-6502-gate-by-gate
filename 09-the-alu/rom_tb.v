@@ -2,6 +2,7 @@
 // Chapter 8, test bench for rom.v: every byte must be the one of the file,
 // and it must come out one tick after its address, not before.
 `timescale 1ns/1ns
+`include "../memory.vh"
 module rom_tb;
     reg         clk = 0;
     reg  [13:0] address = 0;
@@ -16,7 +17,11 @@ module rom_tb;
     // The test bench reads the same file on its own, to know what to expect.
     reg [7:0] expected [0:16383];
     initial begin
+`ifdef ALTERA
+        $readmemh("full_rom.hex", expected);   // the chip keeps only 4 KB of it
+`else
         $readmemh("rom.hex", expected);
+`endif
     end
 
     // One tick (rising edge) every 10 ns: at 5, 15, 25...
@@ -41,10 +46,10 @@ module rom_tb;
             end
             @(negedge clk);
             checked = checked + 1;
-            if (data !== expected[wanted]) begin
+            if (data !== expected[`ROM_SLOT(wanted)]) begin
                 errors = errors + 1;
                 if (errors <= 10) $display("wrong: address %0d gave %h, expected %h",
-                                           wanted, data, expected[wanted]);
+                                           wanted, data, expected[`ROM_SLOT(wanted)]);
             end
         end
     endtask

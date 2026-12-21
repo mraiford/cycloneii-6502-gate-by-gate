@@ -3,6 +3,7 @@
 // bytes of the program in order, starting at $C000, one in each cycle, and
 // keep each of them.
 `timescale 1ns/1ns
+`include "../memory.vh"
 module computer_tb;
     reg         clk   = 0;
     reg         reset = 0;
@@ -34,7 +35,11 @@ module computer_tb;
     // The test bench reads the file of the ROM on its own, to know what to expect.
     reg [7:0] expected [0:16383];
     initial begin
+`ifdef ALTERA
+        $readmemh("full_rom.hex", expected);
+`else
         $readmemh("rom.hex", expected);
+`endif
     end
 
     // One tick (rising edge) every 10 ns: at 5, 15, 25...
