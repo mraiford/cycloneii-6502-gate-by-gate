@@ -32,7 +32,7 @@ This is a list of chapters, each will be checked off as projects in that chapter
 ✅ 09-the-alu  
 ✅ 10-first-instructions  
 ✅ 11-addressing-modes  
-*️⃣ 12-arithmetic-compares-and-decimal-mode  
+✅ 12-arithmetic-compares-and-decimal-mode  
 *️⃣ 13-branches-and-loops  
 *️⃣ 14-the-stack-and-subroutines  
 *️⃣ 15-reset-and-interrupts  

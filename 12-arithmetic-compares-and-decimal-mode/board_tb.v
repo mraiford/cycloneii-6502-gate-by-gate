@@ -3,6 +3,7 @@
 // upside down (an LED is lit when its pin is LOW), one change every 50
 // cycles, and button S1 must start the stopwatch again from zero.
 `timescale 1ns/1ns
+`include "../memory.vh"
 module board_tb;
     reg        clk  = 0;
     reg        btn1 = 0;
@@ -14,7 +15,7 @@ module board_tb;
 
     top #(.PERIOD(PERIOD)) dut (
         .clk  (clk),
-        .btn1 (btn1),
+        .btn1 (`BTN(btn1)),
         .led  (led)
     );
 

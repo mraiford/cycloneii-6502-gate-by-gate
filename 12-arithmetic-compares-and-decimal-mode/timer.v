@@ -1,16 +1,18 @@
 // Chapter 12 uses the timer from chapter 3. This file is a copy of it, unchanged.
 // Chapter 3: a timer. The clock is far too fast to watch, so we count
 // its ticks, and once every PERIOD ticks we say "now".
+`include "../clock.vh"   // CLOCK_HZ: the ticks of the board's clock in one second
 module timer (
     input  wire clk,
     output wire pulse       // 1 during one tick out of PERIOD, 0 the rest of the time
 );
     // How many ticks of the clock between two pulses.
-    // The board's clock ticks 27,000,000 times a second: this is one second.
-    parameter PERIOD = 27_000_000;
+    // The board's clock ticks CLOCK_HZ times a second (27,000,000 on the Tang Nano 20K,
+    // 50,000,000 on the Cyclone II board): this is one second.
+    parameter PERIOD = `CLOCK_HZ;
 
-    // 25 bits count up to 33,554,431: enough for a little more than a second.
-    reg [24:0] ticks = 0;
+    // 26 bits count up to 67,108,863: enough for a little more than a second.
+    reg [25:0] ticks = 0;
 
     always @(posedge clk) begin
         if (ticks == PERIOD - 1) begin

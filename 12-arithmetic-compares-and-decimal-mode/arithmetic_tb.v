@@ -5,6 +5,7 @@
 // leaves in A and in the five flags, and the test bench looks inside the
 // processor to check them.
 `timescale 1ns/1ns
+`include "../memory.vh"
 module arithmetic_tb;
     reg         clk = 0;
     wire        step;
@@ -39,7 +40,7 @@ module arithmetic_tb;
     // does, so that a read for nothing finds what it would find on the board.
     integer n;
     initial begin
-        for (n = 0; n < 32768; n = n + 1) begin
+        for (n = 0; n < `RAM_BYTES; n = n + 1) begin
             dut.the_ram.cells[n] = 8'h00;
         end
     end
