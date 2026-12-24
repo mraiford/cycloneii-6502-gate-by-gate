@@ -30,8 +30,8 @@ This is a list of chapters, each will be checked off as projects in that chapter
 ✅ 07-what-a-processor-really-does  
 ✅ 08-memory-the-bus-and-the-first-fetch  
 ✅ 09-the-alu  
-*️⃣ 10-first-instructions  
-*️⃣ 11-addressing-modes  
+✅ 10-first-instructions  
+✅ 11-addressing-modes  
 *️⃣ 12-arithmetic-compares-and-decimal-mode  
 *️⃣ 13-branches-and-loops  
 *️⃣ 14-the-stack-and-subroutines  

@@ -2,6 +2,7 @@
 // all. The six pins of the LEDs must show the steps of the light, upside down
 // (an LED is lit when its pin is LOW), and button S1 must start it again.
 `timescale 1ns/1ns
+`include "../memory.vh"
 module board_tb;
     reg        clk  = 0;
     reg        btn1 = 0;
@@ -13,7 +14,7 @@ module board_tb;
 
     top #(.PERIOD(PERIOD)) dut (
         .clk  (clk),
-        .btn1 (btn1),
+        .btn1 (`BTN(btn1)),
         .led  (led)
     );
 
