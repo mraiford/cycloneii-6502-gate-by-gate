@@ -11,6 +11,7 @@
 #                        (frame also writes the picture: build/frame.bmp)
 #   make screen          build the circuit for the board
 #   make flash-screen    send it to the board (USB-Blaster)
+#   make keep-screen     write it to the board's EPCS4 flash instead (kept at power-off; first move the USB-Blaster to the AS connector)
 #   make screen_vga      the same for a VGA monitor through a resistor DAC (flash-screen_vga)
 #   make screen_vga9     the same with 3 bits per color, 512 colors (flash-screen_vga9)
 # The HDMI pins are in ../quartus/pins/hdmi.tcl: edit them for your breakout board.

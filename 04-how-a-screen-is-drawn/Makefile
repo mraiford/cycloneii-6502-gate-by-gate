@@ -5,6 +5,7 @@
 #   make test-frame      also writes the picture: build/frame.bmp
 #   make two_clocks      build the circuit with the two clocks
 #   make flash-two_clocks    send it to the board (USB-Blaster)
+#   make keep-two_clocks write it to the board's EPCS4 flash instead (kept at power-off; first move the USB-Blaster to the AS connector)
 BUILD  ?= build
 DESIGNS = two_clocks
 

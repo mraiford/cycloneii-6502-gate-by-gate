@@ -3,6 +3,7 @@
 #   make gates    build the six gates, one per LED
 #   make blink    build the blinking LED
 #   make flash-gate / flash-gates / flash-blink    send it to the board (USB-Blaster)
+#   make keep-gate / keep-gates / keep-blink    write it to the board's EPCS4 flash instead (kept at power-off; first move the USB-Blaster to the AS connector)
 # The result is build/NAME/NAME.sof. The common part is in ../quartus.mk,
 # the pins are in ../quartus/pins.
 DESIGNS = gate gates blink

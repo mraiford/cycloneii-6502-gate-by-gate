@@ -6,7 +6,8 @@
 #   PINS_NAME  the pin files of quartus/pins (without .tcl)
 #   MACROS_NAME  optional extra Verilog macros
 # lists the circuits in DESIGNS, and ends with: $(quartus_designs)
-# That gives `make NAME` (-> build/NAME/NAME.sof), `make flash-NAME` and `make clean`.
+# That gives `make NAME` (-> build/NAME/NAME.sof), `make flash-NAME` (JTAG, lost at power-off),
+# `make keep-NAME` (writes the EPCS4 serial flash through the AS header: kept at power-off; the programmer must be on the AS connector first) and `make clean`.
 QUARTUS_BIN ?= C:/altera/13.0sp1/quartus/bin64
 CABLE       ?= USB-Blaster
 BUILD       ?= build
@@ -23,11 +24,15 @@ $$(BUILD)/$(1)/$(1).sof: $$(SRC_$(1)) $$(foreach p,$$(PINS_$(1)),$$(QROOT)/quart
 	"$$(QUARTUS_BIN)/quartus_sh" -t "$$(QROOT)/quartus/build.tcl" $(1) "$$(BUILD)" "$$(call csv,$$(foreach p,$$(PINS_$(1)),$$(QROOT)/quartus/pins/$$(p).tcl))" "$$(call csv,$$(abspath $$(SRC_$(1))))" "$$(call csv,$$(MACROS_$(1)))"
 flash-$(1): $(1)
 	"$$(QUARTUS_BIN)/quartus_pgm" -c "$$(CABLE)" -m jtag -o "p;$$(BUILD)/$(1)/$(1).sof"
+$$(BUILD)/$(1)/$(1).pof: $$(BUILD)/$(1)/$(1).sof
+	"$$(QUARTUS_BIN)/quartus_cpf" -c -d EPCS4 "$$(BUILD)/$(1)/$(1).sof" "$$@"
+keep-$(1): $$(BUILD)/$(1)/$(1).pof
+	"$$(QUARTUS_BIN)/quartus_pgm" -c "$$(CABLE)" -m as -o "pv;$$(BUILD)/$(1)/$(1).pof"
 endef
 
 define quartus_designs
 $(foreach d,$(DESIGNS),$(eval $(call quartus_design,$(d))))
-.PHONY: $(DESIGNS) $(addprefix flash-,$(DESIGNS))
+.PHONY: $(DESIGNS) $(addprefix flash-,$(DESIGNS)) $(addprefix keep-,$(DESIGNS))
 endef
 
 # make clean: works with cmd on Windows and with sh elsewhere.

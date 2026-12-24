@@ -5,6 +5,7 @@
 #   make add_bits           build the addition of the two buttons
 #   make add_numbers        build the eight-bit addition
 #   make flash-add_bits / flash-add_numbers    send it to the board (USB-Blaster)
+#   make keep-add_bits / keep-add_numbers    write it to the board's EPCS4 flash instead (kept at power-off; first move the USB-Blaster to the AS connector)
 BUILD  ?= build
 DESIGNS = add_bits add_numbers
 

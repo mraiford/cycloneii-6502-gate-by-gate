@@ -5,6 +5,7 @@
 #   make count           build the counter on the six LEDs
 #   make scan            build the light that runs back and forth
 #   make flash-count / flash-scan    send it to the board (USB-Blaster)
+#   make keep-count / keep-scan    write it to the board's EPCS4 flash instead (kept at power-off; first move the USB-Blaster to the AS connector)
 BUILD  ?= build
 DESIGNS = count scan
 

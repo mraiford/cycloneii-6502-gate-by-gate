@@ -8,6 +8,7 @@
 #   make test-computer   run one of them: alu, rom, ram, computer, ports, board
 #   make board           build the circuit for the board
 #   make flash-board     send it to the board (USB-Blaster)
+#   make keep-board      write it to the board's EPCS4 flash instead (kept at power-off; first move the USB-Blaster to the AS connector)
 BUILD  ?= build
 
 # The building blocks of this chapter. Test benches and circuits pick what they need.
