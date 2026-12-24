@@ -10,6 +10,7 @@
 // as it is. CLI, SEI and PLP change I after that look; RTI changes it before.
 // A taken branch does not look on its third cycle.
 `timescale 1ns/1ns
+`include "../memory.vh"
 module interrupts_tb;
     reg         clk   = 0;
     reg         reset = 0;
@@ -49,10 +50,14 @@ module interrupts_tb;
     reg [7:0] program [0:16383];
     integer   n;
     initial begin
-        for (n = 0; n < 32768; n = n + 1) begin
+        for (n = 0; n < `RAM_BYTES; n = n + 1) begin
             dut.the_ram.cells[n] = 8'h00;
         end
+`ifdef ALTERA
+        $readmemh("full_interrupts.hex", program);
+`else
         $readmemh("interrupts.hex", program);
+`endif
     end
 
     function [7:0] code;

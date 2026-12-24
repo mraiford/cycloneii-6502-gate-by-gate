@@ -7,6 +7,7 @@
 // the six LEDs are lit, it must keep them lit 90 cycles longer. Button S1
 // must freeze the LEDs, and start the program again from LED 1.
 `timescale 1ns/1ns
+`include "../memory.vh"
 module board_tb;
     reg        clk  = 0;
     reg        btn1 = 0;
@@ -20,8 +21,8 @@ module board_tb;
 
     top #(.PERIOD(PERIOD)) dut (
         .clk  (clk),
-        .btn1 (btn1),
-        .btn2 (btn2),
+        .btn1 (`BTN(btn1)),
+        .btn2 (`BTN(btn2)),
         .led  (led)
     );
 

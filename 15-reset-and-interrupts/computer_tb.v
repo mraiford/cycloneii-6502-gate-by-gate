@@ -5,6 +5,7 @@
 // come. Then it plays button S1, in the middle of the handler. It follows the
 // program on its own: A, X, S, the flags, the stack, and the six LEDs.
 `timescale 1ns/1ns
+`include "../memory.vh"
 module computer_tb;
     reg         clk   = 0;
     reg         reset = 0;
@@ -48,10 +49,14 @@ module computer_tb;
     reg [7:0] program [0:16383];
     integer   n;
     initial begin
-        for (n = 0; n < 32768; n = n + 1) begin
+        for (n = 0; n < `RAM_BYTES; n = n + 1) begin
             dut.the_ram.cells[n] = 8'h00;
         end
+`ifdef ALTERA
+        $readmemh("full_rom.hex", program);
+`else
         $readmemh("rom.hex", program);
+`endif
     end
 
     // The processor, as the test bench works it out while it writes down the

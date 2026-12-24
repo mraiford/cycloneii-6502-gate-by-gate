@@ -2,6 +2,7 @@
 // NMI, and another program in the ROM. A light walks along the LEDs; press S2
 // and the six LEDs light up for about a second, then the light goes on from
 // where it was. Hold button S1 to start again: it is the reset.
+`include "../clock.vh"   // CLOCK_HZ: the ticks of the board's clock in one second
 module top (
     input  wire       clk,      // the board's 27 MHz clock
     input  wire       btn1,
@@ -10,7 +11,7 @@ module top (
 );
     // How many ticks of the clock for one cycle of the processor. 540,000
     // ticks make 50 cycles a second. The fastest the bus allows is 2.
-    parameter PERIOD = 540_000;
+    parameter PERIOD = `CLOCK_HZ / 50;   // 540,000 at 27 MHz, 1,000,000 at 50 MHz
 
     wire step;
 
@@ -28,8 +29,16 @@ module top (
     reg pressed = 0;
 
     always @(posedge clk) begin
-        reset   <= btn1;
+`ifdef ALTERA
+        reset <= ~btn1;     // Cyclone II board: a button is low while it is pressed
+`else
+        reset <= btn1;
+`endif
+`ifdef ALTERA
+        pressed <= ~btn2;
+`else
         pressed <= btn2;
+`endif
     end
 
     wire [5:0] leds;
