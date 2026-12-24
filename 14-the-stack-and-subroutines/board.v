@@ -2,6 +2,7 @@
 // in the ROM. Calls go six deep and come back: a bar of light grows on the
 // LEDs, one LED more at each call, then shrinks, one LED less at each return.
 // Hold button S1 to start it again.
+`include "../clock.vh"   // CLOCK_HZ: the ticks of the board's clock in one second
 module top (
     input  wire       clk,      // the board's 27 MHz clock
     input  wire       btn1,
@@ -9,7 +10,7 @@ module top (
 );
     // How many ticks of the clock for one cycle of the processor. 540,000
     // ticks make 50 cycles a second. The fastest the bus allows is 2.
-    parameter PERIOD = 540_000;
+    parameter PERIOD = `CLOCK_HZ / 50;   // 540,000 at 27 MHz, 1,000,000 at 50 MHz
 
     wire step;
 
@@ -23,7 +24,11 @@ module top (
     reg reset = 0;
 
     always @(posedge clk) begin
+`ifdef ALTERA
+        reset <= ~btn1;     // Cyclone II board: a button is low while it is pressed
+`else
         reset <= btn1;
+`endif
     end
 
     wire [5:0] leds;

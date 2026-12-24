@@ -5,6 +5,7 @@
 // knows what each RTS and each PLA must find on the stack. It follows the
 // six LEDs as well: they must show the patterns.
 `timescale 1ns/1ns
+`include "../memory.vh"
 module computer_tb;
     reg         clk   = 0;
     reg         reset = 0;
@@ -45,7 +46,7 @@ module computer_tb;
     reg [7:0] stack [0:255];
     integer   n;
     initial begin
-        for (n = 0; n < 32768; n = n + 1) begin
+        for (n = 0; n < `RAM_BYTES; n = n + 1) begin
             dut.the_ram.cells[n] = 8'h00;
         end
         for (n = 0; n < 256; n = n + 1) begin
