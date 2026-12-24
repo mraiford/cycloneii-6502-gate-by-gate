@@ -33,9 +33,9 @@ This is a list of chapters, each will be checked off as projects in that chapter
 ✅ 10-first-instructions  
 ✅ 11-addressing-modes  
 ✅ 12-arithmetic-compares-and-decimal-mode  
-*️⃣ 13-branches-and-loops  
-*️⃣ 14-the-stack-and-subroutines  
-*️⃣ 15-reset-and-interrupts  
+✅ 13-branches-and-loops  
+✅ 14-the-stack-and-subroutines  
+✅ 15-reset-and-interrupts  
 *️⃣ 16-is-it-really-a-6502  
 🔲 17-the-processor-draws  
 🔲 18-letters-made-of-pixels  

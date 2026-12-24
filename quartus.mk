@@ -56,7 +56,9 @@ clean:
 # A test bench that fails ends with $fatal, and make stops with an error.
 MODELSIM ?= C:/altera/13.0sp1/modelsim_ase/win32aloem
 ifeq ($(OS),Windows_NT)
-CHECKLOG = findstr /c:"** Fatal" /c:"** Error" $(BUILD)\$*_tb.log >nul && (echo FAILED: see $(BUILD)\$*_tb.log & exit 1) || rem
+# findstr lives in System32: call it by its full path, in case that folder is not on PATH.
+FINDSTR = "$(or $(SystemRoot),C:\Windows)\System32\findstr.exe"
+CHECKLOG = $(FINDSTR) /c:"** Fatal" /c:"** Error" $(BUILD)\$*_tb.log >nul && (echo FAILED: see $(BUILD)\$*_tb.log & exit 1) || rem
 COPYDATA = $(foreach f,$(SIMDATA),copy /y $(subst /,\,$(f)) $(subst /,\,$(BUILD)) >nul &) rem
 else
 CHECKLOG = ! grep -E "\*\* (Fatal|Error)" $(BUILD)/$*_tb.log
@@ -77,7 +79,7 @@ test-%: %_tb.v $(BLOCKS) $(NAMES) $(SIMDATA)
 HW = $(BUILD)/hw
 ifeq ($(OS),Windows_NT)
 MKDIRHW = -if not exist $(subst /,\,$(HW)) mkdir $(subst /,\,$(HW))
-CHECKLOGHW = findstr /c:"** Fatal" /c:"** Error" $(HW)\$*_tb.log >nul && (echo FAILED: see $(HW)\$*_tb.log & exit 1) || rem
+CHECKLOGHW = $(FINDSTR) /c:"** Fatal" /c:"** Error" $(HW)\$*_tb.log >nul && (echo FAILED: see $(HW)\$*_tb.log & exit 1) || rem
 else
 MKDIRHW = mkdir -p $(HW)
 CHECKLOGHW = ! grep -E "\*\* (Fatal|Error)" $(HW)/$*_tb.log

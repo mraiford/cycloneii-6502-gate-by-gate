@@ -6,7 +6,7 @@ The chapters 1 to 15 build (16 is simulation only) for the Altera Cyclone II EP2
 
 - **Quartus II 13.0sp1 Web Edition** (free), with Cyclone II support and the USB-Blaster driver. It includes **ModelSim-Altera** for simulation.
 - **GNU make** for Windows, run in CMD or PowerShell (see [WINDOWS.md](WINDOWS.md)).
-- **Python 3**, used by the build helpers (`quartus/hwdata.py`).
+- **Python 3**, used by the build helpers (`tools/hex.py`, `quartus/hwdata.py`). It must be on your `PATH` as `python`, or `make` fails with "The system cannot find the file specified". If only the Windows launcher is available, run `make PYTHON=py ...` instead.
 - **cc65** (ca65/ld65), only for chapters 7 and later, to regenerate `rom.hex` and the test programs. Its `bin` folder (for example `C:\cc65\bin`) must be on your `PATH`: the Makefiles call `ca65` and `ld65` by name, and `make` fails with "The system cannot find the file specified" otherwise.
 - **iverilog**, only for the simulations of chapters 8 and later that still use it.
 
