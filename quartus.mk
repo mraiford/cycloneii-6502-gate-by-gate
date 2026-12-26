@@ -73,7 +73,7 @@ test-%: %_tb.v $(BLOCKS) $(NAMES) $(SIMDATA)
 	-"$(MODELSIM)/vlib" $(BUILD)/simlib
 	"$(MODELSIM)/vlog" -quiet -work $(BUILD)/simlib $(filter %.v,$^)
 	$(COPYDATA)
-	cd $(BUILD) && "$(MODELSIM)/vsim" -c -quiet -lib simlib -l $*_tb.log $*_tb -do "run -all; quit -f"
+	cd $(BUILD) && "$(MODELSIM)/vsim" -c -quiet -lib simlib -l $*_tb.log $*_tb -do "run -all; quit -f" | $(PYTHON) $(QROOT)/quartus/color.py
 	$(CHECKLOG)
 
 # make test-hw-NAME: the same test bench, with the memory the way the chip has
@@ -93,5 +93,5 @@ test-hw-%: %_tb.v $(BLOCKS) $(NAMES) $(SIMDATA)
 	-"$(MODELSIM)/vlib" $(HW)/simlib
 	"$(MODELSIM)/vlog" -quiet +define+ALTERA -work $(HW)/simlib $(filter %.v,$^)
 	$(PYTHON) $(QROOT)/quartus/hwdata.py $(HW) $(SIMDATA) $(filter $(BUILD)/%.hex,$^)
-	cd $(HW) && "$(MODELSIM)/vsim" -c -quiet -lib simlib -l $*_tb.log $*_tb -do "run -all; quit -f"
+	cd $(HW) && "$(MODELSIM)/vsim" -c -quiet -lib simlib -l $*_tb.log $*_tb -do "run -all; quit -f" | $(PYTHON) $(QROOT)/quartus/color.py
 	$(CHECKLOGHW)

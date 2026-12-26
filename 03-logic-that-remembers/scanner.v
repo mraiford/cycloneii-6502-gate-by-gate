@@ -3,7 +3,7 @@
 module scanner (
     input  wire       clk,
     input  wire       step,                 // 1: move at the next tick
-    output reg  [5:0] light = 6'b000001     // one bit per LED, a single 1 among them
+    output reg  [7:0] light = 8'b00000001     // one bit per LED, a single 1 among them
 );
     // The two states this machine can be in. A localparam is a parameter
     // that nobody can change from outside.
@@ -15,9 +15,12 @@ module scanner (
 
     always @(posedge clk) begin
         if (step) begin
-            case (state)
+            if (light == 0) begin
+                // Some FPGAs ignore the initial value above: start the light ourselves.
+                light <= 8'b00000001;
+            end else case (state)
                 GOING_UP: begin
-                    if (light[5]) begin
+                    if (light[7]) begin
                         // At the top: turn around, and take the first step down.
                         state <= GOING_DOWN;
                         light <= light >> 1;

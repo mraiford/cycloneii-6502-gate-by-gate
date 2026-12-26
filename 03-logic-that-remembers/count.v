@@ -5,10 +5,10 @@ module top (
     input  wire       clk,      // the board's 27 MHz clock
     input  wire       btn1,
     input  wire       btn2,
-    output wire [5:0] led
+    output wire [7:0] led
 );
     wire       step;
-    wire [5:0] count;
+    wire [7:0] count;
 
     // A quarter of a second is CLOCK_HZ / 4 ticks of the clock.
     timer #(.PERIOD(`CLOCK_HZ / 4)) step_timer (

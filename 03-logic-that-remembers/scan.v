@@ -3,10 +3,10 @@
 `include "../clock.vh"
 module top (
     input  wire       clk,      // the board's 27 MHz clock
-    output wire [5:0] led
+    output wire [7:0] led
 );
     wire       step;
-    wire [5:0] light;
+    wire [7:0] light;
 
     // A tenth of a second is CLOCK_HZ / 10 ticks of the clock.
     timer #(.PERIOD(`CLOCK_HZ / 10)) step_timer (

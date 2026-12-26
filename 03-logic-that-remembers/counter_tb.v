@@ -5,7 +5,7 @@ module counter_tb;
     reg        clk    = 0;
     reg        reset  = 0;
     reg        enable = 0;
-    wire [5:0] count;
+    wire [7:0] count;
 
     counter dut (
         .clk    (clk),
@@ -23,7 +23,7 @@ module counter_tb;
 
     // Let one tick go by, then compare count with the value we expect.
     task tick_and_check;
-        input [5:0] expected;
+        input [7:0] expected;
         begin
             @(negedge clk);
             checked = checked + 1;
@@ -47,14 +47,14 @@ module counter_tb;
         tick_and_check(0);
         $display("enable = 0, three ticks: count = %0d", count);
 
-        // enable is 1: one more at every tick, all the way up to 63.
+        // enable is 1: one more at every tick, all the way up to 255.
         enable = 1;
-        for (n = 1; n <= 63; n = n + 1) begin
+        for (n = 1; n <= 255; n = n + 1) begin
             tick_and_check(n);
         end
-        $display("enable = 1, 63 ticks:    count = %0d", count);
+        $display("enable = 1, 255 ticks:    count = %0d", count);
 
-        // One more tick. Six bits cannot hold 64: the counter starts again at 0.
+        // One more tick. Eight bits cannot hold 256: the counter starts again at 0.
         tick_and_check(0);
         $display("one more tick:           count = %0d", count);
 
