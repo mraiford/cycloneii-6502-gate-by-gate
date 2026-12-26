@@ -9,6 +9,10 @@
 # That gives `make NAME` (-> build/NAME/NAME.sof), `make flash-NAME` (JTAG, lost at power-off),
 # `make keep-NAME` (writes the EPCS4 serial flash through the AS header: kept at power-off; the programmer must be on the AS connector first) and `make clean`.
 QUARTUS_BIN ?= C:/altera/13.0sp1/quartus/bin64
+# Commands are not echoed, only their output. To see them: make VERBOSE=1 ...
+ifndef VERBOSE
+MAKEFLAGS += -s
+endif
 CABLE       ?= USB-Blaster
 BUILD       ?= build
 QROOT       := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
