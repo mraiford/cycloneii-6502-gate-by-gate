@@ -1,7 +1,13 @@
 # On a Cyclone II
 
-This is an adaptation of the 6502, Gate by Gate published [here|https://github.com/yvesrob/6502-gate-by-gate] published by Yves Robert.
+This is an adaptation of the 6502, Gate by Gate published [here](https://github.com/yvesrob/6502-gate-by-gate) published by Yves Robert.
 In this adaptation, I'll be working through the chapters to use the Quartus II tools available for the Altera Cyclone family of FPGAs. 
+
+All code in this repository is under the same license as the original repsitory. 
+
+**AI Usage Disclosure**: The basic adaptation to the tool chain and hardware was done using AI (Claude Code Sonnet 5.5). I have personally reviewd all output of the AI tools and feel comfortable that the output makes sense, and am in the process of verifying everything works as intended. 
+
+For notes specific to setting up the build for Quartus on Windows see [QUARTUS.md](./QUARTUS.md)
 
 ## Challenges:
 
@@ -20,9 +26,10 @@ This is a list of chapters, each will be checked off as projects in that chapter
 |🔲 | Nothing has been done with this chapter.  |
 |*️⃣ | This chapter has been updated with an AI agent, but has not been reviewed|
 |✅| This chapter is completed, and has been manually reviewed.|
+|⚡| This chapter has been tested and passed on hardware.|
 
-✅ 01-box-of-gates  
-✅ 02-logic-that-computes  
+⚡ 01-box-of-gates  
+⚡ 02-logic-that-computes  
 ✅ 03-logic-that-remembers  
 ✅ 04-how-a-screen-is-drawn  
 ✅ 05-driving-an-hdmi-screen  
@@ -36,7 +43,19 @@ This is a list of chapters, each will be checked off as projects in that chapter
 ✅ 13-branches-and-loops  
 ✅ 14-the-stack-and-subroutines  
 ✅ 15-reset-and-interrupts  
-*️⃣ 16-is-it-really-a-6502  
+
+### Completed, but cannot currently load onto hardware.
+Due to the memory limitations of the Cyclone II, the ROM cannot fit on the resulting design. An updated design will need to be created to address this. It does, however, build and test with the Quartus toolchain. 
+
+✅ 16-is-it-really-a-6502  
+
+### These chapters will be taken care of later. There are lots of things that need to change to get things to fit.
+The Cyclone II's internal memory cells are very limited compared to the FPGA on the Tang Nano, and a lot of theses include a frame buffer, a ROM image and RAM, which don't all fit. 
+
+Plans going forward with these items:
+- Modify the video display to use a character-based approach, rather than raw writes to the frame. This will fundamentally change a lot of what is in the following chapters, but should be an interesting approach. The line drawing routine could prove to be quite a challenge, however. 
+- Add external EEPROM and SRAM to the device. This could potentially allow ch. 16 to run on the hardware as well. Video memory strategy will be re-examined after additional RAM is added to the board, possibly allowing different graphics modes. 
+
 🔲 17-the-processor-draws  
 🔲 18-letters-made-of-pixels  
 🔲 19-talking-to-your-computer  

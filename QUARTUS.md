@@ -8,7 +8,7 @@ The chapters 1 to 15 build (16 is simulation only) for the Altera Cyclone II EP2
 - **GNU make** for Windows, run in CMD or PowerShell (see [WINDOWS.md](WINDOWS.md)).
 - **Python 3**, used by the build helpers (`tools/hex.py`, `quartus/hwdata.py`). Add the folder that contains `python.exe` (for example `C:\Users\YourName\AppData\Local\Programs\Python\Python37`) to your `PATH` environment variable, then open a new terminal and check that `python --version` works. Without it, `make` fails with "The system cannot find the file specified". If only the Windows launcher is installed, run `make PYTHON=py ...` instead.
 - **cc65** (ca65/ld65), only for chapters 7 and later, to regenerate `rom.hex` and the test programs. Add its `bin` folder (for example `C:\cc65\bin`) to your `PATH` environment variable, then open a new terminal and check that `ca65 --version` works. The Makefiles call `ca65` and `ld65` by name, and `make` fails with "The system cannot find the file specified" otherwise.
-- **iverilog**, only for the simulations of chapters 8 and later that still use it.
+- **iverilog**, only for the simulations of chapters 17 to 23, which are not ported to the Cyclone II build yet (chapters 1 to 16 simulate in ModelSim).
 
 Hardware: the external LEDs and buttons are wired as in [BREADBOARD.md](BREADBOARD.md).
 
@@ -58,7 +58,7 @@ In chapters 5 and 6, `make screen_vga` builds the same picture for a VGA monitor
 
 ## Simulation
 
-`make test` (all the test benches of a chapter) or `make test-NAME` (`NAME_tb.v`) compile and run them with ModelSim-Altera, which is installed with Quartus: `vlog` and `vsim` of `C:/altera/13.0sp1/modelsim_ase/win32aloem` (another place: `make MODELSIM=...`). The log of each run is `build/NAME_tb.log`, and `make` stops with an error if a test bench fails. Chapters 8 and later still use iverilog in their Makefiles.
+`make test` (all the test benches of a chapter) or `make test-NAME` (`NAME_tb.v`) compile and run them with ModelSim-Altera, which is installed with Quartus: `vlog` and `vsim` of `C:/altera/13.0sp1/modelsim_ase/win32aloem` (another place: `make MODELSIM=...`). The log of each run is `build/NAME_tb.log`, and `make` stops with an error if a test bench fails. Chapters 17 to 23 still use iverilog in their Makefiles.
 
 ## CPU chapters 7 to 16
 
