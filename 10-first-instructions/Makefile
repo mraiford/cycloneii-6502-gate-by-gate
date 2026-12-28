@@ -41,14 +41,14 @@ check: $(BUILD)/count.bin
 	$(PYTHON) tools/compare.py count-by-hand.hex $<
 
 listing: $(BUILD)/count.o
-	cat $(BUILD)/count.lst
+	$(PYTHON) ../quartus/fs.py cat $(BUILD)/count.lst
 
 # The disassembler goes the other way: it reads the bytes of the ROM, which
 # starts at $C000, and writes them as instructions. It does this for all
 # 16,384 bytes, so we only show the top of its file.
 disassembly: $(BUILD)/count.bin
 	da65 --comments 3 --start-addr 0xC000 -o $(BUILD)/count.dis $<
-	head -n 20 $(BUILD)/count.dis
+	$(PYTHON) ../quartus/fs.py head 20 $(BUILD)/count.dis
 
 # Simulation: the test benches run in ModelSim-Altera, see ../quartus.mk.
 

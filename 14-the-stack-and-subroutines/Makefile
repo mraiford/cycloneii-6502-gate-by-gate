@@ -39,14 +39,14 @@ rom.hex: $(BUILD)/deeper.bin
 	$(PYTHON) tools/hex.py $< $@
 
 listing: $(BUILD)/deeper.o
-	cat $(BUILD)/deeper.lst
+	$(PYTHON) ../quartus/fs.py cat $(BUILD)/deeper.lst
 
 # The disassembler goes the other way: it reads the bytes of the ROM, which
 # starts at $C000, and writes them as instructions. It does this for all
 # 16,384 bytes, so we only show the top of its file.
 disassembly: $(BUILD)/deeper.bin
 	da65 --comments 3 --start-addr 0xC000 -o $(BUILD)/deeper.dis $<
-	head -n 25 $(BUILD)/deeper.dis
+	$(PYTHON) ../quartus/fs.py head 25 $(BUILD)/deeper.dis
 
 # Simulation: the test benches run in ModelSim-Altera, see ../quartus.mk.
 

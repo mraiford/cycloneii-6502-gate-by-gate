@@ -57,7 +57,7 @@ picture:
 # palette, so they are made again.
 NAME ?= c64
 palette:
-	copy palette-$(NAME).hex palette.hex
+	$(PYTHON) ../quartus/fs.py copy palette-$(NAME).hex palette.hex
 	$(PYTHON) tools/title.py
 	$(PYTHON) tools/picture.py picture.bmp
 

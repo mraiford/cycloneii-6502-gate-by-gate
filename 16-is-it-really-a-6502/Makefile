@@ -45,15 +45,15 @@ rom.hex: $(BUILD)/functional.bin
 $(BUILD)/functional.o: 6502_functional_test.bin
 
 listing: $(BUILD)/functional.o
-	cat $(BUILD)/functional.lst
+	$(PYTHON) ../quartus/fs.py cat $(BUILD)/functional.lst
 
 # The disassembler goes the other way: it reads bytes, and writes them as
 # instructions. The first $3900 bytes of our ROM are Klaus Dormann's test, so
 # we give it only the last 1,792, from $F900: our program, then the vectors.
 disassembly: $(BUILD)/functional.bin
-	tail -c 1792 $< > $(BUILD)/top.bin
+	$(PYTHON) ../quartus/fs.py tail-bytes 1792 $< $(BUILD)/top.bin
 	da65 --comments 3 --start-addr 0xF900 -o $(BUILD)/top.dis $(BUILD)/top.bin
-	head -n 45 $(BUILD)/top.dis
+	$(PYTHON) ../quartus/fs.py head 45 $(BUILD)/top.dis
 
 # Simulation: the test benches run in ModelSim-Altera, see ../quartus.mk.
 

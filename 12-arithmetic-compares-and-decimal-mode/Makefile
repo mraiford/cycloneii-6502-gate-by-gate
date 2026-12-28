@@ -39,14 +39,14 @@ rom.hex: $(BUILD)/stopwatch.bin
 	$(PYTHON) tools/hex.py $< $@
 
 listing: $(BUILD)/stopwatch.o
-	cat $(BUILD)/stopwatch.lst
+	$(PYTHON) ../quartus/fs.py cat $(BUILD)/stopwatch.lst
 
 # The disassembler goes the other way: it reads the bytes of the ROM, which
 # starts at $C000, and writes them as instructions. It does this for all
 # 16,384 bytes, so we only show the top of its file.
 disassembly: $(BUILD)/stopwatch.bin
 	da65 --comments 3 --start-addr 0xC000 -o $(BUILD)/stopwatch.dis $<
-	head -n 25 $(BUILD)/stopwatch.dis
+	$(PYTHON) ../quartus/fs.py head 25 $(BUILD)/stopwatch.dis
 
 # Simulation: the test benches run in ModelSim-Altera, see ../quartus.mk.
 
