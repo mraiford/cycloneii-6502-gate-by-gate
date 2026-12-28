@@ -34,7 +34,7 @@ This is a list of chapters, each will be checked off as projects in that chapter
 ⚡ 04-how-a-screen-is-drawn  
 ⚡ 05-driving-an-hdmi-screen  
 ⚡ 06-320-by-200  
-✅ 07-what-a-processor-really-does  
+⚡ 07-what-a-processor-really-does  
 ✅ 08-memory-the-bus-and-the-first-fetch  
 ✅ 09-the-alu  
 ✅ 10-first-instructions  
