@@ -32,7 +32,7 @@ This is a list of chapters, each will be checked off as projects in that chapter
 ⚡ 02-logic-that-computes  
 ⚡ 03-logic-that-remembers  
 ⚡ 04-how-a-screen-is-drawn  
-✅ 05-driving-an-hdmi-screen  
+⚡ 05-driving-an-hdmi-screen  
 ✅ 06-320-by-200  
 ✅ 07-what-a-processor-really-does  
 ✅ 08-memory-the-bus-and-the-first-fetch  

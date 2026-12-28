@@ -1,19 +1,19 @@
 # Chapter 5: test the encoder that turns a byte into ten bits, find a whole
 # picture back from its codes, then send that picture to a monitor, with
 # Quartus II on the Cyclone II EP2C5T144C8.
-#   make test            run the two test benches
-#   make test-tmds       run one of them: tmds, screen
-#   make test-screen     also writes the picture it found: build/decoded.bmp
-#   make screen          build the circuit that drives the HDMI breakout board
-#   make flash-screen    send it to the board (USB-Blaster)
-#   make keep-screen     write it to the board's EPCS4 flash instead (kept at power-off; first move the USB-Blaster to the AS connector)
-#   make screen_vga      the same for a VGA monitor through a resistor DAC
+#   make test            	 run the two test benches
+#   make test-tmds       	 run one of them: tmds, screen
+#   make test-screen     	 also writes the picture it found: build/decoded.bmp
+#   make screen          	 build the circuit that drives the HDMI breakout board
+#   make flash-screen    	 send it to the board (USB-Blaster)
+#   make keep-screen     	 write it to the board's EPCS4 flash instead (kept at power-off; first move the USB-Blaster to the AS connector)
+#   make screen_vga      	 the same for a VGA monitor through a resistor DAC
 #   make flash-screen_vga    send it to the board (USB-Blaster)
-#   make keep-screen_vga write it to the board's EPCS4 flash instead (kept at power-off; first move the USB-Blaster to the AS connector)
-#   make screen_vga9     the same with 3 bits per color, 512 colors (flash-screen_vga9)
-#   make flash-screen_vga9    send it to the board (USB-Blaster)
-#   make keep-screen_vga9write it to the board's EPCS4 flash instead (kept at power-off; first move the USB-Blaster to the AS connector)
-# The HDMI pins are in ../quartus/pins/hdmi.tcl: edit them for your breakout board.
+#   make keep-screen_vga     write it to the board's EPCS4 flash instead (kept at power-off; first move the USB-Blaster to the AS connector)
+#   make screen_vga9     	 the same with 3 bits per color, 512 colors (flash-screen_vga9)
+#   make flash-screen_vga9   send it to the board (USB-Blaster)
+#   make keep-screen_vga9    write it to the board's EPCS4 flash instead (kept at power-off; first move the USB-Blaster to the AS connector)
+
 # The VGA pins are in ../quartus/pins/vga.tcl.
 BUILD  ?= build
 DESIGNS = screen screen_vga screen_vga9
