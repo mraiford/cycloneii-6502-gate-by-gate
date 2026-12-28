@@ -1,20 +1,20 @@
 # Chapter 6: turn a picture into two files, test the display that reads them,
 # look at the result in a file, then build it with Quartus II for the Cyclone II
 # EP2C5T144C8 and a monitor.
-#   make picture         turn picture.bmp into bitmap.hex and colors.hex
-#   make title           draw picture.bmp, the title picture
-#   make photo           the same as picture, with a photograph: photo.bmp
+#   make picture         		  turn picture.bmp into bitmap.hex and colors.hex
+#   make title           		  draw picture.bmp, the title picture
+#   make photo           		  the same as picture, with a photograph: photo.bmp
 #   make palette NAME=spectrum    change the sixteen colors: c64, spectrum, modern,
 #                                 and for a VGA monitor: c64vga, ibm16 (see ../05-driving-an-hdmi-screen/VGA-DAC.md)
-#   make test            run the three test benches
-#   make test-frame      run one of them: palette, memory, frame
-#                        (frame also writes the picture: build/frame.bmp)
-#   make screen          build the circuit for the board
-#   make flash-screen    send it to the board (USB-Blaster)
-#   make keep-screen     write it to the board's EPCS4 flash instead (kept at power-off; first move the USB-Blaster to the AS connector)
-#   make screen_vga      the same for a VGA monitor through a resistor DAC (flash-screen_vga)
-#   make screen_vga9     the same with 3 bits per color, 512 colors (flash-screen_vga9)
-# The HDMI pins are in ../quartus/pins/hdmi.tcl: edit them for your breakout board.
+#   make test            		  run the three test benches
+#   make test-frame      		  run one of them: palette, memory, frame
+#                        		  (frame also writes the picture: build/frame.bmp)
+#   make screen          		  build the circuit for the board
+#   make flash-screen    		  send it to the board (USB-Blaster)
+#   make keep-screen     		  write it to the board's EPCS4 flash instead (kept at power-off; first move the USB-Blaster to the AS connector)
+#   make screen_vga      		  the same for a VGA monitor through a resistor DAC (flash-screen_vga)
+#   make screen_vga9     		  the same with 3 bits per color, 512 colors (flash-screen_vga9)
+
 # The VGA pins are in ../quartus/pins/vga.tcl.
 BUILD  ?= build
 DESIGNS = screen screen_vga screen_vga9
@@ -57,7 +57,7 @@ picture:
 # palette, so they are made again.
 NAME ?= c64
 palette:
-	cp palette-$(NAME).hex palette.hex
+	copy palette-$(NAME).hex palette.hex
 	$(PYTHON) tools/title.py
 	$(PYTHON) tools/picture.py picture.bmp
 
