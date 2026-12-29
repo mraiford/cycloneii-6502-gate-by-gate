@@ -26,7 +26,7 @@ This is a list of chapters, each will be checked off as projects in that chapter
 |🔲 | Nothing has been done with this chapter.  |
 |*️⃣ | This chapter has been updated with an AI agent, but has not been reviewed|
 |✅| This chapter is completed, and has been manually reviewed.|
-|⚡| This chapter has been tested and passed on hardware.|
+|⚡| This chapter has been tested and passed on hardware, or if not on hardware, tested that makefile passes.|
 
 ⚡ 01-box-of-gates  
 ⚡ 02-logic-that-computes  
@@ -35,8 +35,8 @@ This is a list of chapters, each will be checked off as projects in that chapter
 ⚡ 05-driving-an-hdmi-screen  
 ⚡ 06-320-by-200  
 ⚡ 07-what-a-processor-really-does  
-✅ 08-memory-the-bus-and-the-first-fetch  
-✅ 09-the-alu  
+⚡ 08-memory-the-bus-and-the-first-fetch  
+⚡ 09-the-alu  
 ✅ 10-first-instructions  
 ✅ 11-addressing-modes  
 ✅ 12-arithmetic-compares-and-decimal-mode  
