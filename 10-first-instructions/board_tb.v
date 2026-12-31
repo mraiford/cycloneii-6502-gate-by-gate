@@ -6,7 +6,7 @@
 module board_tb;
     reg        clk  = 0;
     reg        btn1 = 0;
-    wire [5:0] led;
+    wire [7:0] led;
 
     // On the board one cycle of the processor lasts 540,000 ticks, and the
     // simulator would take a long time. Here the processor runs at full speed.
@@ -26,9 +26,9 @@ module board_tb;
     integer changes = 0;
     integer checked = 0;
     integer errors  = 0;
-    reg [5:0] before   = 6'b111111;     // all the pins HIGH: no LED is lit, the count is 0
-    reg [5:0] expected = 1;             // the number we expect at the next change
-    reg [5:0] number;
+    reg [7:0] before   = 8'b11111111;     // all the pins HIGH: no LED is lit, the count is 0
+    reg [7:0] expected = 1;               // the number we expect at the next change
+    reg [7:0] number;
     reg       timed    = 0;             // is there a change before this one to measure from?
 
     always @(posedge clk) begin
@@ -57,7 +57,7 @@ module board_tb;
             timed    = 1;
             changed  = ticks;
             before   = led;
-            expected = number + 6'd1;
+            expected = number + 8'd1;
         end
     end
 

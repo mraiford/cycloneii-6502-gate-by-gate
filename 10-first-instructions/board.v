@@ -4,7 +4,7 @@
 module top (
     input  wire       clk,      // the board's 27 MHz clock
     input  wire       btn1,
-    output wire [5:0] led
+    output wire [7:0] led
 );
     // How many ticks of the clock for one cycle of the processor. 540,000
     // ticks make 50 cycles a second. The fastest the bus allows is 2.
@@ -29,7 +29,7 @@ module top (
 `endif
     end
 
-    wire [5:0] leds;
+    wire [7:0] leds;
 
     computer our_computer (
         .clk      (clk),
