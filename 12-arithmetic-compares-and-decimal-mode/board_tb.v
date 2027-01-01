@@ -1,5 +1,5 @@
 // Chapter 12, test bench for board.v: what goes onto the board, pins and
-// all. The six pins of the LEDs must show the seconds of the stopwatch,
+// all. The eight pins of the LEDs must show the seconds of the stopwatch,
 // upside down (an LED is lit when its pin is LOW), one change every 50
 // cycles, and button S1 must start the stopwatch again from zero.
 `timescale 1ns/1ns
@@ -7,7 +7,7 @@
 module board_tb;
     reg        clk  = 0;
     reg        btn1 = 0;
-    wire [5:0] led;
+    wire [7:0] led;
 
     // On the board one cycle of the processor lasts 540,000 ticks, and the
     // simulator would take a long time. Here the processor runs at full speed.
@@ -23,8 +23,8 @@ module board_tb;
     always #5 clk = ~clk;
 
     // A number of seconds, as the program writes it: two decimal digits in
-    // one byte, of which the LEDs show the six low bits.
-    function [5:0] lights_for;
+    // one byte, which the LEDs show.
+    function [7:0] lights_for;
         input integer second;
         begin
             lights_for = ((second % 100) / 10) * 16 + second % 10;
@@ -37,8 +37,8 @@ module board_tb;
     integer checked = 0;
     integer errors  = 0;
     integer second  = 1;        // the seconds the next change must show
-    reg [5:0] before   = 6'b111111;     // all the pins HIGH: no LED is lit
-    reg [5:0] lights;
+    reg [7:0] before   = 8'b11111111;   // all the pins HIGH: no LED is lit
+    reg [7:0] lights;
     reg       timed    = 0;             // is there a change before this one to measure from?
 
     always @(posedge clk) begin

@@ -1,6 +1,6 @@
 # Chapter 12: the processor learns the rest of its arithmetic, and to count in
-# decimal. Test it in the simulator, then send the computer to the Tang Nano
-# 20K and watch a stopwatch count the seconds on the LEDs.
+# decimal. Test it in the simulator, then send the computer to the Cyclone II
+# board and watch a stopwatch count the seconds on the LEDs.
 #   make program         assemble stopwatch.s: build/stopwatch.bin, build/stopwatch.lst, rom.hex
 #   make listing         show the listing of the assembler
 #   make disassembly     turn the bytes of the ROM back into instructions
@@ -88,7 +88,7 @@ $(BUILD)/ports.hex: $(BUILD)/ports.bin
 # Cyclone II (see rom.v and ram.v).
 DESIGNS     = board
 SRC_board   = board.v $(BLOCKS) rom.hex
-PINS_board  = clock buttons leds6
+PINS_board  = clock buttons leds8
 
 all: $(DESIGNS)
 # The same tests with the memory of the chip.
