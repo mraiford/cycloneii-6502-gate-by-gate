@@ -21,6 +21,6 @@ loop:   lda table,x     ; A = the byte of the table at X
 ; 255, then starts again from 0 by itself. So the table has 256 bytes, one
 ; for each value of X: the eight steps, 32 times over.
 table:  .repeat 32
-        .byte %000011, %000110, %001100, %011000
-        .byte %110000, %011000, %001100, %000110
+        .byte %00000011, %00000110, %00001100, %00011000, %00110000, %01100000
+        .byte %11000000, %01100000, %00110000, %00011000, %00001100, %00000110
         .endrepeat

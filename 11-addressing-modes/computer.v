@@ -10,7 +10,7 @@ module computer (
     input  wire        clk,
     input  wire        reset,       // 1: the processor starts again
     input  wire        step,        // 1: the processor does one cycle at the next tick
-    output reg  [5:0]  leds = 0,    // the last byte stored at $8000: its six low bits
+    output reg  [7:0]  leds = 0,    // the last byte stored at $8000: its six low bits
     // The bus comes out of the computer, so that we can watch it.
     output wire [15:0] address,     // which byte the processor wants
     output wire [7:0]  data_in,     // what it reads (in and out are the processor's)
@@ -61,7 +61,7 @@ module computer (
     // memory. A byte written at $8000 lands here, and stays.
     always @(posedge clk) begin
         if (write & leds_selected) begin
-            leds <= data_out[5:0];
+            leds <= data_out[7:0];
         end
     end
 
@@ -69,5 +69,5 @@ module computer (
     // can be read back too. Where there is nothing, it reads zero.
     assign data_in = ram_selected  ? ram_data      :
                      rom_selected  ? rom_data      :
-                     leds_selected ? {2'b00, leds} : 8'h00;
+                     leds_selected ? leds : 8'h00;
 endmodule

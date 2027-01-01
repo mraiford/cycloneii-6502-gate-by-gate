@@ -6,7 +6,7 @@
 module board_tb;
     reg        clk  = 0;
     reg        btn1 = 0;
-    wire [5:0] led;
+    wire [7:0] led;
 
     // On the board one cycle of the processor lasts 540,000 ticks, and the
     // simulator would take a long time. Here the processor runs at full speed.
@@ -22,10 +22,20 @@ module board_tb;
     always #5 clk = ~clk;
 
     // The eight steps of the light, as sweep.s writes them.
-    reg [5:0] steps [0:7];
+    reg [7:0] steps [0:11];
     initial begin
-        steps[0] = 6'b000011;  steps[1] = 6'b000110;  steps[2] = 6'b001100;  steps[3] = 6'b011000;
-        steps[4] = 6'b110000;  steps[5] = 6'b011000;  steps[6] = 6'b001100;  steps[7] = 6'b000110;
+        steps[0] =  8'b00000011;  
+        steps[1] =  8'b00000110;  
+        steps[2] =  8'b00001100;  
+        steps[3] =  8'b00011000;
+        steps[4] =  8'b00110000;  
+        steps[5] =  8'b01100000;  
+        steps[6] =  8'b11000000;
+        steps[7] =  8'b01100000;  
+        steps[8] =  8'b00110000;  
+        steps[9] =  8'b00011000;  
+        steps[10] = 8'b00001100;  
+        steps[11] = 8'b00000110;
     end
 
     integer ticks   = 0;        // ticks of the clock since the beginning
@@ -34,9 +44,9 @@ module board_tb;
     integer checked = 0;
     integer errors  = 0;
     integer cycles;             // cycles of the processor from one change to the next
-    reg [5:0] before   = 6'b111111;     // all the pins HIGH: no LED is lit
+    reg [7:0] before   = 8'b11111111;     // all the pins HIGH: no LED is lit
     reg [7:0] x        = 0;             // the X of the next step: which byte of the table
-    reg [5:0] lights;
+    reg [7:0] lights;
     reg       timed    = 0;             // is there a change before this one to measure from?
 
     always @(posedge clk) begin
@@ -48,13 +58,13 @@ module board_tb;
         if (led !== before) begin
             changes = changes + 1;
             lights  = ~led;         // lit means LOW: turn the pins over to read the LEDs
-            if (changes <= 9 || changes == 244 || changes == 245 || changes == 257) begin
+            if (changes <= 13 || changes == 244 || changes == 245 || changes == 257) begin
                 $display("tick %4d: the pins show %b, the LEDs show %b (X = %0d)", ticks, led, lights, x);
             end
             checked = checked + 1;
-            if (lights !== steps[x % 8]) begin
+            if (lights !== steps[x % 12]) begin
                 errors = errors + 1;
-                if (errors <= 10) $display("wrong: the LEDs show %b, expected %b", lights, steps[x % 8]);
+                if (errors <= 10) $display("wrong: the LEDs show %b, expected %b", lights, steps[x % 12]);
             end
             // Thirteen cycles from one step to the next, fourteen when the
             // byte of the table is on the next page: from X = 244 on.

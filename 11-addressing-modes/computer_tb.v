@@ -7,7 +7,7 @@ module computer_tb;
     reg         clk   = 0;
     reg         reset = 0;
     wire        step;
-    wire [5:0]  leds;
+    wire [7:0]  leds;
     wire [15:0] address;
     wire [7:0]  data_in;
     wire [7:0]  data_out;
@@ -38,11 +38,22 @@ module computer_tb;
 
     // The eight steps of the light, as sweep.s writes them, and the twelve
     // bytes of the program, as the listing shows them.
-    reg [7:0] steps [0:7];
+    reg [7:0] steps [0:11];
     reg [7:0] code  [0:11];
     initial begin
-        steps[0] = 8'b000011;  steps[1] = 8'b000110;  steps[2] = 8'b001100;  steps[3] = 8'b011000;
-        steps[4] = 8'b110000;  steps[5] = 8'b011000;  steps[6] = 8'b001100;  steps[7] = 8'b000110;
+      steps[0] =  8'b00000011;  
+        steps[1] =  8'b00000110;  
+        steps[2] =  8'b00001100;  
+        steps[3] =  8'b00011000;
+        steps[4] =  8'b00110000;  
+        steps[5] =  8'b01100000;  
+        steps[6] =  8'b11000000;
+        steps[7] =  8'b01100000;  
+        steps[8] =  8'b00110000;  
+        steps[9] =  8'b00011000;  
+        steps[10] = 8'b00001100;  
+        steps[11] = 8'b00000110;
+        
         code[0] = 8'hA2;  code[1] = 8'h00;                                      // LDX #0
         code[2] = 8'hBD;  code[3] = 8'h0C;  code[4]  = 8'hC0;                   // LDA $C00C,X
         code[5] = 8'h8D;  code[6] = 8'h00;  code[7]  = 8'h80;                   // STA $8000
@@ -92,7 +103,7 @@ module computer_tb;
         begin
             lines = 0;
             sum   = 9'h00C + x;
-            light = steps[x % 8];
+            light = steps[x % 12];
             expect_cycle(16'hC002, 0, 8'hBD, "LDA table,X");
             expect_cycle(16'hC003, 0, 8'h0C, "  the address, low byte");
             expect_cycle(16'hC004, 0, 8'hC0, "  the address, high byte");
@@ -175,7 +186,7 @@ module computer_tb;
                 // A byte has been stored: one more lap.
                 if (write) begin
                     laps = laps + 1;
-                    if (laps <= 9 || laps == 244 || laps == 245 || laps == 256 || laps == 257
+                    if (laps <= 13 || laps == 244 || laps == 245 || laps == 256 || laps == 257
                                   || laps == 600) begin
                         $display("lap %3d: X = %3d, the program stores %h, the LEDs show %b",
                                  laps, x, data_out, leds);
@@ -206,10 +217,10 @@ module computer_tb;
     // The LEDs. At every tick the test bench does what the computer should
     // do: if the processor is writing at $8000, the six low bits of the byte
     // are what the LEDs must show from then on. They must show nothing else.
-    reg [5:0] expected_leds = 0;
+    reg [7:0] expected_leds = 0;
     always @(posedge clk) begin
         if (write & (address == 16'h8000)) begin
-            expected_leds = data_out[5:0];
+            expected_leds = data_out[7:0];
         end
     end
     always @(negedge clk) begin
