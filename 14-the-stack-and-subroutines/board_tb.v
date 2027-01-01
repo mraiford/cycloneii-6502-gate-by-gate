@@ -52,7 +52,7 @@ module board_tb;
     integer errors  = 0;
     integer next    = 1;        // where the next change is in the round: the LEDs
                                 // start off, so the first change is to one LED
-    reg [5:0] before = 6'b111111;   // all the pins HIGH: no LED is lit
+    reg [5:0] previous = 6'b111111;   // all the pins HIGH: no LED is lit
     reg [5:0] lights;
     reg       timed  = 0;           // is there a change before this one to measure from?
 
@@ -63,7 +63,7 @@ module board_tb;
     // Each time the pins change, they must show the next pattern of the round,
     // and the time since the change before must be what the program takes.
     always @(negedge clk) begin
-        if (led !== before) begin
+        if (led !== previous) begin
             changes = changes + 1;
             lights  = ~led;         // lit means LOW: turn the pins over to read the LEDs
             $display("tick %5d: the pins show %b, the LEDs show %b", ticks, led, lights);
@@ -79,7 +79,7 @@ module board_tb;
             end
             timed   = 1;
             changed = ticks;
-            before  = led;
+            previous = led;
             next    = (next + 1) % 12;
         end
     end
@@ -102,7 +102,7 @@ module board_tb;
         @(negedge clk);
         btn1 = 1;
         repeat (200) @(negedge clk);
-        if (led !== before) begin
+        if (led !== previous) begin
             errors = errors + 1;
             $display("wrong: the LEDs moved while S1 was held down");
         end

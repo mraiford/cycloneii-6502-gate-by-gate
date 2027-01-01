@@ -37,7 +37,7 @@ module board_tb;
     integer checked = 0;
     integer errors  = 0;
     integer second  = 1;        // the seconds the next change must show
-    reg [7:0] before   = 8'b11111111;   // all the pins HIGH: no LED is lit
+    reg [7:0] previous = 8'b11111111;   // all the pins HIGH: no LED is lit
     reg [7:0] lights;
     reg       timed    = 0;             // is there a change before this one to measure from?
 
@@ -47,7 +47,7 @@ module board_tb;
 
     // Each time the pins change, they must show the next second.
     always @(negedge clk) begin
-        if (led !== before) begin
+        if (led !== previous) begin
             changes = changes + 1;
             lights  = ~led;         // lit means LOW: turn the pins over to read the LEDs
             if (changes <= 10 || (changes >= 39 && changes <= 41) || changes >= 99) begin
@@ -68,7 +68,7 @@ module board_tb;
             end
             timed   = 1;
             changed = ticks;
-            before  = led;
+            previous = led;
             second  = second + 1;
         end
     end
@@ -95,7 +95,7 @@ module board_tb;
         @(negedge clk);
         btn1 = 1;
         repeat (50) @(negedge clk);
-        if (led !== before) begin
+        if (led !== previous) begin
             errors = errors + 1;
             $display("wrong: the LEDs moved while S1 was held down");
         end

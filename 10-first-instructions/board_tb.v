@@ -1,5 +1,5 @@
 // Chapter 10, test bench for board.v: what goes onto the board, pins and
-// all. The six pins of the LEDs must count, upside down (an LED is lit when
+// all. The eight pins of the LEDs must count, upside down (an LED is lit when
 // its pin is LOW), and button S1 must start the count again.
 `timescale 1ns/1ns
 `include "../memory.vh"
@@ -26,7 +26,7 @@ module board_tb;
     integer changes = 0;
     integer checked = 0;
     integer errors  = 0;
-    reg [7:0] before   = 8'b11111111;     // all the pins HIGH: no LED is lit, the count is 0
+    reg [7:0] previous = 8'b11111111;     // all the pins HIGH: no LED is lit, the count is 0
     reg [7:0] expected = 1;               // the number we expect at the next change
     reg [7:0] number;
     reg       timed    = 0;             // is there a change before this one to measure from?
@@ -37,7 +37,7 @@ module board_tb;
 
     // Each time the pins change, they must show the next number.
     always @(negedge clk) begin
-        if (led !== before) begin
+        if (led !== previous) begin
             changes = changes + 1;
             number  = ~led;         // lit means LOW: turn the pins over to read the number
             if (changes <= 4) begin
@@ -56,7 +56,7 @@ module board_tb;
             end
             timed    = 1;
             changed  = ticks;
-            before   = led;
+            previous = led;
             expected = number + 8'd1;
         end
     end
@@ -83,7 +83,7 @@ module board_tb;
         @(negedge clk);
         btn1 = 1;
         repeat (50) @(negedge clk);
-        if (led !== before) begin
+        if (led !== previous) begin
             errors = errors + 1;
             $display("wrong: the LEDs moved while S1 was held down");
         end

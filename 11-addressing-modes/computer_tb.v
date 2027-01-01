@@ -1,6 +1,6 @@
 // Chapter 11, test bench for the whole computer. It watches the bus, and
 // compares every cycle with what a 6502 does with our program, sweep.s. It
-// follows the six LEDs as well: they must show the bytes of the table, one
+// follows the eight LEDs as well: they must show the bytes of the table, one
 // after the other.
 `timescale 1ns/1ns
 module computer_tb;
@@ -215,7 +215,7 @@ module computer_tb;
     end
 
     // The LEDs. At every tick the test bench does what the computer should
-    // do: if the processor is writing at $8000, the six low bits of the byte
+    // do: if the processor is writing at $8000, the byte that stores the LEDs
     // are what the LEDs must show from then on. They must show nothing else.
     reg [7:0] expected_leds = 0;
     always @(posedge clk) begin

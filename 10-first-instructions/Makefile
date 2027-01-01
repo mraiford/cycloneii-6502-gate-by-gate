@@ -73,7 +73,7 @@ $(BUILD)/ports.hex: $(BUILD)/ports.bin
 # Cyclone II (see rom.v and ram.v).
 DESIGNS     = board
 SRC_board   = board.v $(BLOCKS) rom.hex
-PINS_board  = clock buttons leds6
+PINS_board  = clock buttons leds8
 
 all: $(DESIGNS)
 # The same tests with the memory of the chip.

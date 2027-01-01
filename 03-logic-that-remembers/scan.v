@@ -1,4 +1,4 @@
-// Chapter 3, on the board: one light runs back and forth along the six LEDs,
+// Chapter 3, on the board: one light runs back and forth along the eight LEDs,
 // ten steps a second.
 `include "../clock.vh"
 module top (

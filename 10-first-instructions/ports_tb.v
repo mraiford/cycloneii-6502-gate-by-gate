@@ -4,7 +4,7 @@
 module ports_tb;
     reg         clk = 0;
     wire        step;
-    wire [5:0]  leds;
+    wire [7:0]  leds;
     wire [15:0] address;
     wire [7:0]  data_in;
     wire [7:0]  data_out;
@@ -33,7 +33,7 @@ module ports_tb;
     integer   writes   = 0;
     integer   checked  = 0;
     integer   errors   = 0;
-    reg [5:0] expected = 0;         // what the LEDs must show
+    reg [7:0] expected = 0;         // what the LEDs must show
     reg       wrote    = 0;         // a cycle that stored a byte has just ended
     reg       finished = 0;
     reg [15:0] written_at;
@@ -58,7 +58,7 @@ module ports_tb;
             wrote      = 1;
             written_at = address;
             if (address == 16'h8000) begin
-                expected = data_out[5:0];
+                expected = data_out[7:0];
             end
         end
     end

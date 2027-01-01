@@ -25,17 +25,17 @@ module memory_tb;
     integer n;
     integer checked = 0;
     integer errors  = 0;
-    reg [7:0] before;       // what the memory was showing before we asked
+    reg [7:0] previous;      // what the memory was showing before we asked
 
     // Ask for one byte. Until the tick, data must not move. After it, data
     // must be the byte of the file.
     task read_and_check;
         input [12:0] wanted;
         begin
-            before  = data;
+            previous = data;
             address = wanted;
             #2;
-            if (data !== before) begin
+            if (data !== previous) begin
                 errors = errors + 1;
                 if (errors <= 10) $display("wrong: data changed before the tick, at address %0d", wanted);
             end

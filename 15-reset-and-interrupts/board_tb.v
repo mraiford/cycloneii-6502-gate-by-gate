@@ -34,7 +34,7 @@ module board_tb;
     integer when    = 0;        // the tick of the last change
     integer errors  = 0;
     integer checked = 0;
-    reg [5:0] before = 6'b111111;   // all the pins HIGH: no LED is lit
+    reg [5:0] previous = 6'b111111;   // all the pins HIGH: no LED is lit
     reg [5:0] lights = 0;           // what the LEDs show
 
     always @(posedge clk) begin
@@ -42,11 +42,11 @@ module board_tb;
     end
 
     always @(negedge clk) begin
-        if (led !== before) begin
+        if (led !== previous) begin
             changes = changes + 1;
             lights  = ~led;         // lit means LOW: turn the pins over to read the LEDs
             when    = ticks;
-            before  = led;
+            previous = led;
             $display("tick %6d: the pins show %b, the LEDs show %b", ticks, led, lights);
         end
     end

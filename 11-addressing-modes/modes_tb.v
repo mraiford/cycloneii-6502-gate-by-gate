@@ -7,7 +7,7 @@
 module modes_tb;
     reg         clk = 0;
     wire        step;
-    wire [5:0]  leds;
+    wire [7:0]  leds;
     wire [15:0] address;
     wire [7:0]  data_in;
     wire [7:0]  data_out;
@@ -349,10 +349,10 @@ module modes_tb;
     end
 
     // The LEDs must show the last byte written at $8000, and nothing else.
-    reg [5:0] expected_leds = 0;
+    reg [7:0] expected_leds = 0;
     always @(posedge clk) begin
         if (write & (address == 16'h8000)) begin
-            expected_leds = data_out[5:0];
+            expected_leds = data_out[7:0];
         end
     end
     always @(negedge clk) begin

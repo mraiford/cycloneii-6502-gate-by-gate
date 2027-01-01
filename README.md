@@ -39,7 +39,7 @@ This is a list of chapters, each will be checked off as projects in that chapter
 ⚡ 09-the-alu  
 ⚡ 10-first-instructions  
 ⚡ 11-addressing-modes  
-✅ 12-arithmetic-compares-and-decimal-mode  
+⚡ 12-arithmetic-compares-and-decimal-mode  
 ✅ 13-branches-and-loops  
 ✅ 14-the-stack-and-subroutines  
 ✅ 15-reset-and-interrupts  
@@ -85,16 +85,16 @@ The code grows one chapter at a time. Each folder holds the code as it stands at
 |---|---|---|
 | `01-box-of-gates` | 1. An FPGA Is a Box of Gates | An LED driven by two buttons through one gate, then an LED that blinks |
 | `02-logic-that-computes` | 2. Logic That Computes | An eight-bit addition done by our gates, in simulation and then on the board |
-| `03-logic-that-remembers` | 3. Logic That Remembers | A counter on the six LEDs, then a light that runs back and forth |
+| `03-logic-that-remembers` | 3. Logic That Remembers | A counter on the eight LEDs, then a light that runs back and forth |
 | `04-how-a-screen-is-drawn` | 4. How a Screen Is Drawn | A test pattern computed in the simulator and written to a picture file |
 | `05-driving-an-hdmi-screen` | 5. Driving an HDMI Screen | The same test pattern on a real monitor |
 | `06-320-by-200` | 6. 320 by 200 | A picture of 320 by 200 pixels in sixteen colors on that monitor |
 | `07-what-a-processor-really-does` | 7. What a Processor Really Does | A first program of eleven bytes, assembled by hand and then by an assembler, which gives the same bytes |
 | `08-memory-the-bus-and-the-first-fetch` | 8. Memory, the Bus and the First Fetch | A ROM, a RAM, a bus and the first piece of the processor: it fetches the eleven bytes one by one, in the simulator |
 | `09-the-alu` | 9. The ALU | The part that computes: thirteen operations and four flags, checked in the simulator |
-| `10-first-instructions` | 10. First Instructions | Our processor runs its first program: five instructions, and the six LEDs of the board count |
+| `10-first-instructions` | 10. First Instructions | Our processor runs its first program: five instructions, and the eight LEDs of the board count |
 | `11-addressing-modes` | 11. Addressing Modes | A light two LEDs wide sweeps across the board, read from a table |
-| `12-arithmetic-compares-and-decimal-mode` | 12. Arithmetic, Compares and Decimal Mode | A stopwatch that counts the seconds in decimal on the six LEDs |
+| `12-arithmetic-compares-and-decimal-mode` | 12. Arithmetic, Compares and Decimal Mode | A stopwatch that counts the seconds in decimal on the eight LEDs |
 | `13-branches-and-loops` | 13. Branches and Loops | A loop that computes the Collatz sequence on the six LEDs and stops by itself on 1 |
 | `14-the-stack-and-subroutines` | 14. The Stack and Subroutines | A subroutine that calls itself makes a bar of light grow and shrink on the six LEDs |
 | `15-reset-and-interrupts` | 15. Reset and Interrupts | A light walks along the six LEDs; button S2 interrupts it, and it goes on from where it was |

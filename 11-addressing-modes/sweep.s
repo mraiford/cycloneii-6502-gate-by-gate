@@ -1,4 +1,4 @@
-; Chapter 11: a light two LEDs wide sweeps from one end of the six LEDs to
+; Chapter 11: a light two LEDs wide sweeps from one end of the eight LEDs to
 ; the other, and back. The processor does not work out where the light goes:
 ; it reads it in a table, one byte after the other.
 
@@ -13,7 +13,7 @@ loop:   lda table,x     ; A = the byte of the table at X
         jmp loop        ; and again, forever
 
 ; Bytes that the program reads and never changes. They go into the ROM too,
-; right after the code. Written in binary, each one is a picture of the six
+; right after the code. Written in binary, each one is a picture of the eight
 ; LEDs as you hold the board, USB-C port on the right.
         .segment "RODATA"
 

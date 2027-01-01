@@ -96,16 +96,16 @@ module computer_tb;
     // second. Fifty more, and after 99.50 comes 00.00: the stopwatch has
     // four digits and no more.
     task plan_lap;
-        input integer before;
+        input integer previous;
         integer       after;
         begin
             lines = 0;
-            after = (before + 50) % 10000;
+            after = (previous + 50) % 10000;
             expect_cycle(16'hC007,   0, 8'h18, "CLC");
             expect_cycle(16'hC008,   0, 8'hA5, "  the next byte, not used");
             expect_cycle(16'hC008,   0, 8'hA5, "LDA hundredths");
             expect_cycle(16'hC009,   0, 8'h00, "  the address, in page zero");
-            expect_cycle(HUNDREDTHS, 0, digits(before % 100), "  the hundredths");
+            expect_cycle(HUNDREDTHS, 0, digits(previous % 100), "  the hundredths");
             expect_cycle(16'hC00A,   0, 8'h69, "ADC #$50");
             expect_cycle(16'hC00B,   0, 8'h50, "  the value");
             expect_cycle(16'hC00C,   0, 8'h85, "STA hundredths");
@@ -113,7 +113,7 @@ module computer_tb;
             expect_cycle(HUNDREDTHS, 1, digits(after % 100), "  A, into the RAM");
             expect_cycle(16'hC00E,   0, 8'hA5, "LDA seconds");
             expect_cycle(16'hC00F,   0, 8'h01, "  the address, in page zero");
-            expect_cycle(SECONDS,    0, digits(before / 100), "  the seconds");
+            expect_cycle(SECONDS,    0, digits(previous / 100), "  the seconds");
             expect_cycle(16'hC010,   0, 8'h69, "ADC #0");
             expect_cycle(16'hC011,   0, 8'h00, "  the value");
             expect_cycle(16'hC012,   0, 8'h85, "STA seconds");

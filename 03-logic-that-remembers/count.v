@@ -1,4 +1,4 @@
-// Chapter 3, on the board: a counter runs on the six LEDs, four steps a second.
+// Chapter 3, on the board: a counter runs on the eight LEDs, four steps a second.
 // Hold button S1 to send it back to zero. Hold button S2 to make it wait.
 `include "../clock.vh"
 module top (
@@ -33,7 +33,7 @@ module top (
         .count  (count)
     );
 
-    // The six LEDs show the count in binary, led[0] being worth one.
+    // The eight LEDs show the count in binary, led[0] being worth one.
     // On this board an LED lights up when its pin is LOW, so we invert them.
     assign led = ~count;
 endmodule

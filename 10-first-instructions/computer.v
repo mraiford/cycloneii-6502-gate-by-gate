@@ -1,8 +1,8 @@
 // Chapter 10: our computer. A processor, a ROM that holds its program, a RAM,
-// the bus that ties them together, and a first way out: six LEDs.
+// the bus that ties them together, and a first way out: eight LEDs.
 //
 //   $0000-$7FFF   the RAM: 32,768 bytes
-//   $8000         the six LEDs
+//   $8000         the eight LEDs
 //   $8001-$BFFF   nothing yet
 //   $C000-$FFFF   the ROM: 16,384 bytes
 module computer (
@@ -56,7 +56,7 @@ module computer (
         .data    (rom_data)
     );
 
-    // The LEDs: a register of six bits that sits on the bus like a cell of
+    // The LEDs: a register of eight bits that sits on the bus like a cell of
     // memory. A byte written at $8000 lands here, and stays.
     always @(posedge clk) begin
         if (write & leds_selected) begin

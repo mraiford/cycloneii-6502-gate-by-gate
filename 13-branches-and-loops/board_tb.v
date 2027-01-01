@@ -30,7 +30,7 @@ module board_tb;
     integer errors  = 0;
     integer number  = 7;        // the number the next change must show
     integer shown   = 0;        // the number the LEDs show now
-    reg [5:0] before = 6'b111111;   // all the pins HIGH: no LED is lit
+    reg [5:0] previous = 6'b111111;   // all the pins HIGH: no LED is lit
     reg [5:0] lights;
     reg       timed  = 0;           // is there a change before this one to measure from?
 
@@ -42,7 +42,7 @@ module board_tb;
     // even number the program needs 67 cycles to show the next one, after an
     // odd number 79: the branches do not go the same way.
     always @(negedge clk) begin
-        if (led !== before) begin
+        if (led !== previous) begin
             changes = changes + 1;
             lights  = ~led;         // lit means LOW: turn the pins over to read the LEDs
             $display("tick %5d: the pins show %b, the LEDs show %b (%0d)", ticks, led, lights, number);
@@ -58,7 +58,7 @@ module board_tb;
             end
             timed   = 1;
             changed = ticks;
-            before  = led;
+            previous = led;
             shown   = number;
             number  = (number == 1) ? 0 : (number % 2 == 0) ? number / 2 : 3 * number + 1;
         end
@@ -82,7 +82,7 @@ module board_tb;
         @(negedge clk);
         btn1 = 1;
         repeat (200) @(negedge clk);
-        if (led !== before) begin
+        if (led !== previous) begin
             errors = errors + 1;
             $display("wrong: the LEDs moved while S1 was held down");
         end
@@ -96,7 +96,7 @@ module board_tb;
         // itself, and the LEDs must stay as they are.
         wait (changes == 6 + 17);
         repeat (1000) @(negedge clk);
-        if (led !== before) begin
+        if (led !== previous) begin
             errors = errors + 1;
             $display("wrong: the LEDs moved after 1");
         end

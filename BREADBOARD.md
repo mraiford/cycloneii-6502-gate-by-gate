@@ -1,12 +1,12 @@
 # A breadboard for the external LEDs and buttons
 
-The chapters use 6 LEDs and 2 push buttons outside the board. This file shows how to wire them on a solderless breadboard. The pins are in `quartus/pins/leds6.tcl` and `quartus/pins/buttons.tcl`; change those files if you wire other pins.
+The chapters use 8 LEDs and 2 push buttons outside the board. This file shows how to wire them on a solderless breadboard. The pins are in `quartus/pins/leds8.tcl` and `quartus/pins/buttons.tcl`; change those files if you wire other pins. (Chapters not yet moved to 8 LEDs still use the first six, through `quartus/pins/leds6.tcl`.)
 
 ## Parts
 
 - 1 breadboard (half size, 400 holes, is enough)
-- 6 LEDs (any color; red or green are fine), or 8 to keep `led[6]` and `led[7]` too; the chapters leave those two off
-- 6 (or 8) resistors of 330 Ω to 470 Ω, for the LEDs
+- 8 LEDs (any color; red or green are fine); chapters not yet moved to 8 LEDs use only the first 6, and leave `led[6]` and `led[7]` off
+- 8 resistors of 330 Ω to 470 Ω, for the LEDs
 - 2 push buttons (4-leg, 6 mm)
 - optional: 2 resistors of 10 kΩ, external pull-ups for the buttons (the FPGA has internal ones)
 - about 12 male-to-female jumper wires (board to breadboard) and a few short male-to-male ones
@@ -21,8 +21,8 @@ The chapters use 6 LEDs and 2 push buttons outside the board. This file shows ho
 | `led[3]` | 44 | LED 3 |
 | `led[4]` | 43 | LED 4 |
 | `led[5]` | 42 | LED 5 |
-| `led[6]` (optional, unused by the chapters) | 41 | LED 6 |
-| `led[7]` (optional, unused by the chapters) | 40 | LED 7 |
+| `led[6]` | 41 | LED 6 |
+| `led[7]` | 40 | LED 7 |
 | `btn1` | 51 | button 1 |
 | `btn2` | 52 | button 2 |
 | 3.3 V | any 3V3 pin | `+` rail |
@@ -69,7 +69,7 @@ A 4-leg button has its legs joined in pairs: place it **across the middle gap** 
 
 ## Layout tips
 
-- Put the six LEDs in a row, `led[5]` on the left, so that they read as a binary number with `led[0]` on the right (as in the chapters that count).
+- Put the eight LEDs in a row, `led[7]` on the left, so that they read as a binary number with `led[0]` on the right (as in the chapters that count).
 - Put the buttons at the end of the row, `btn1` and `btn2` apart enough for two fingers.
 - Use short wires and keep the jumpers to the board neat: the 8 signal wires are easy to mix up. Labeling them with tape helps.
 

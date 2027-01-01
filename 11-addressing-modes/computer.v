@@ -1,16 +1,16 @@
 // Chapter 11 uses the computer from chapter 10. This file is a copy of it, unchanged.
 // Chapter 10: our computer. A processor, a ROM that holds its program, a RAM,
-// the bus that ties them together, and a first way out: six LEDs.
+// the bus that ties them together, and a first way out: eight LEDs.
 //
 //   $0000-$7FFF   the RAM: 32,768 bytes
-//   $8000         the six LEDs
+//   $8000         the eight LEDs
 //   $8001-$BFFF   nothing yet
 //   $C000-$FFFF   the ROM: 16,384 bytes
 module computer (
     input  wire        clk,
     input  wire        reset,       // 1: the processor starts again
     input  wire        step,        // 1: the processor does one cycle at the next tick
-    output reg  [7:0]  leds = 0,    // the last byte stored at $8000: its six low bits
+    output reg  [7:0]  leds = 0,    // the last byte stored at $8000: its eight bits
     // The bus comes out of the computer, so that we can watch it.
     output wire [15:0] address,     // which byte the processor wants
     output wire [7:0]  data_in,     // what it reads (in and out are the processor's)
@@ -57,7 +57,7 @@ module computer (
         .data    (rom_data)
     );
 
-    // The LEDs: a register of six bits that sits on the bus like a cell of
+    // The LEDs: a register of eight bits that sits on the bus like a cell of
     // memory. A byte written at $8000 lands here, and stays.
     always @(posedge clk) begin
         if (write & leds_selected) begin

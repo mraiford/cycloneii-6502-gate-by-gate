@@ -14,9 +14,9 @@ DESIGNS = count scan
 BLOCKS  = $(wildcard flipflop.v swap.v register.v counter.v timer.v scanner.v)
 
 SRC_count   = count.v $(BLOCKS)
-PINS_count  = clock buttons leds6
+PINS_count  = clock buttons leds8
 SRC_scan    = scan.v $(BLOCKS)
-PINS_scan   = clock leds6
+PINS_scan   = clock leds8
 
 all: $(DESIGNS)
 include ../quartus.mk

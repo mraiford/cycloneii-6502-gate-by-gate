@@ -1,5 +1,5 @@
 // Chapter 11, test bench for board.v: what goes onto the board, pins and
-// all. The six pins of the LEDs must show the steps of the light, upside down
+// all. The eight pins of the LEDs must show the steps of the light, upside down
 // (an LED is lit when its pin is LOW), and button S1 must start it again.
 `timescale 1ns/1ns
 `include "../memory.vh"
@@ -44,7 +44,7 @@ module board_tb;
     integer checked = 0;
     integer errors  = 0;
     integer cycles;             // cycles of the processor from one change to the next
-    reg [7:0] before   = 8'b11111111;     // all the pins HIGH: no LED is lit
+    reg [7:0] previous = 8'b11111111;     // all the pins HIGH: no LED is lit
     reg [7:0] x        = 0;             // the X of the next step: which byte of the table
     reg [7:0] lights;
     reg       timed    = 0;             // is there a change before this one to measure from?
@@ -55,7 +55,7 @@ module board_tb;
 
     // Each time the pins change, they must show the next step.
     always @(negedge clk) begin
-        if (led !== before) begin
+        if (led !== previous) begin
             changes = changes + 1;
             lights  = ~led;         // lit means LOW: turn the pins over to read the LEDs
             if (changes <= 13 || changes == 244 || changes == 245 || changes == 257) begin
@@ -77,7 +77,7 @@ module board_tb;
             end
             timed   = 1;
             changed = ticks;
-            before  = led;
+            previous = led;
             x       = x + 1;
         end
     end
@@ -104,7 +104,7 @@ module board_tb;
         @(negedge clk);
         btn1 = 1;
         repeat (50) @(negedge clk);
-        if (led !== before) begin
+        if (led !== previous) begin
             errors = errors + 1;
             $display("wrong: the LEDs moved while S1 was held down");
         end

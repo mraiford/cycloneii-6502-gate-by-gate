@@ -1,5 +1,5 @@
 // Chapter 10, on the board: our computer runs its first program, slowly
-// enough to be watched. The six LEDs count. Hold button S1 to start again.
+// enough to be watched. The eight LEDs count. Hold button S1 to start again.
 `include "../clock.vh"   // CLOCK_HZ: the ticks of the board's clock in one second
 module top (
     input  wire       clk,      // the board's 27 MHz clock

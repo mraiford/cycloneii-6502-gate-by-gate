@@ -35,7 +35,7 @@ make clean
 |---|---|---|
 | `clk` (50 MHz) | 17 | `quartus/pins/clock.tcl` |
 | `btn1`, `btn2` (external, active low) | 51, 52 | `quartus/pins/buttons.tcl` |
-| `led[7:0]` (external, active low; circuits use `led[5:0]`, `led[6]` and `led[7]` are driven high, so off) | 40 to 48 (`led[0]` = 48, `led[6]` = 41, `led[7]` = 40) | `quartus/pins/leds6.tcl` |
+| `led[7:0]` (external, active low; chapters already moved to 8 LEDs use `led[7:0]`, the others use `led[5:0]` and drive `led[6]` and `led[7]` high, so off) | 40 to 48 (`led[0]` = 48, `led[6]` = 41, `led[7]` = 40) | `quartus/pins/leds8.tcl`, or `leds6.tcl` for chapters not yet moved to 8 LEDs |
 | `led` (on the board) | 3 | `quartus/pins/led-onboard.tcl` |
 | HDMI pairs | **placeholders** | `quartus/pins/hdmi.tcl` |
 | VGA: `vga_r/g/b[1:0]`, `vga_hs`, `vga_vs` | 125, 126, 135, 136, 129, 132, 133, 134 | `quartus/pins/vga.tcl` |

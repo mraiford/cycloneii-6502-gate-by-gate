@@ -1,4 +1,4 @@
-; Chapter 7: the first program of our computer. It counts on the six LEDs.
+; Chapter 7: the first program of our computer. It counts on the eight LEDs.
 ;
 ; A holds the count. The program shows it, adds one, and starts again.
 

@@ -51,7 +51,7 @@ module board_tb;
     integer nmis        = 0;    // NMIs taken: the vector at $FFFA read
     integer in_trap     = 0;    // instructions in a row at $379D
     integer errors      = 0;
-    reg [5:0] before    = 6'b111111;
+    reg [5:0] previous  = 6'b111111;
     integer when_one    = 0;    // the tick at which the LEDs first show 1
 
     always @(posedge clk) begin
@@ -63,9 +63,9 @@ module board_tb;
     end
 
     always @(negedge clk) begin
-        if (led !== before) begin
+        if (led !== previous) begin
             $display("tick %9d: the pins show %b, the LEDs show %b", ticks, led, ~led);
-            before = led;
+            previous = led;
             if (led == 6'b111110 && when_one == 0) when_one = ticks;
         end
         if (opcode && ~dut.reset) begin
